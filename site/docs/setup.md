@@ -18,8 +18,8 @@ token-signing certificate Cloud Connect needs, if the stack has none, and a page
    `data-app/` folder each time the guide is published. To build it yourself instead:
 
     ```bash
-    git clone https://github.com/<LAB_REPO>.git
-    cd <REPO>
+    git clone https://github.com/juliaangxy/splunk-agentic-soc-lab.git
+    cd splunk-agentic-soc-lab
     bash data-app/build.sh
     ```
 
@@ -78,8 +78,6 @@ browser (local storage); **Clear** removes them.
 |---|---|---|---|
 | `<ES_URL>` | Your ES web address | Splunk Show stack details | All parts |
 | `<SOAR_URL>` | Your SOAR web address | Splunk Show stack details | Parts II, III |
-| `<LAB_REPO>` | The lab's GitHub repository, `<OWNER>/<REPO>` | Your facilitator | Setup, Part III-B options 2 and 3 |
-| `<REPO>` | The part of `<LAB_REPO>` after the `/` (the folder `git clone` creates) | Your facilitator | Setup, Part III-B options 2 and 3 |
 | `<API_BASE_URL>` | The vector store's API address, ending in `/lab` (options 1 and 2) or `:5003` (option 3) | Option 1: your facilitator. Option 2: your stack's output. Option 3: your container host | Part III-B |
 | `<API_KEY>` | Your key for that API | Option 1: your facilitator. Option 2: your stack's `GetApiKeyCommand`. Option 3: the key you choose | Part III-B |
 | `<CONTAINER_HOST>` | Option 3 only: the address of the host running the container, as SOAR sees it | Your container host | Part III-B option 3 |

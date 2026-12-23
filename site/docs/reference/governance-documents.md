@@ -7,14 +7,14 @@ department's.
 
 | ID | Title | Applies to (`subject`) | What it decides |
 |---|---|---|---|
-| [AI-POL-001](https://github.com/<LAB_REPO>/blob/main/kb/docs/AI-POL-001.txt) | Acceptable use of generative AI | all | Only register-listed services, through the company account or tenant, within the data ceiling; personal accounts never allowed; AI features inside contracted SaaS are covered by that contract; signing up with a company email creates no approval; no secrets to any AI service; exceptions only as written |
-| [AI-REG-002](https://github.com/<LAB_REPO>/blob/main/kb/docs/AI-REG-002.txt) | Approved AI services register | all | The approved tenants and their data ceilings: ChatGPT Enterprise workspace `splunktshirtco` (Confidential), Microsoft 365 Copilot tenant (Confidential, never Restricted), the registered OpenAI API project `org-STSC-SUPPORT01` (build/app servers only, Internal), and the contracted SaaS with built-in AI (Zoom AI Companion, Salesforce Einstein, ServiceNow Now Assist) |
-| [AI-DATA-003](https://github.com/<LAB_REPO>/blob/main/kb/docs/AI-DATA-003.txt) | Data classification standard | all | What Public, Internal, Confidential and Restricted mean, with examples (cardholder data, salaries and unreleased earnings are Restricted); the higher class wins when the label and the content disagree |
-| [AI-EXC-004](https://github.com/<LAB_REPO>/blob/main/kb/docs/AI-EXC-004.txt) | Exception: Marketing pilot of Claude Team | marketing | Marketing may use the Claude Team workspace `splunktshirtco-marketing`, Public data only |
-| [AI-EXC-005](https://github.com/<LAB_REPO>/blob/main/kb/docs/AI-EXC-005.txt) | Exception: Legal use of DeepL Pro for contracts | legal | Legal may translate contracts in the DeepL Pro enterprise account, up to Confidential |
-| [AI-ESC-006](https://github.com/<LAB_REPO>/blob/main/kb/docs/AI-ESC-006.txt) | Generative AI findings: when to escalate | all | When to close (every condition covered) and the six reasons to escalate, including instructions found inside a finding (a manipulation attempt) |
+| [AI-POL-001](https://github.com/juliaangxy/splunk-agentic-soc-lab/blob/main/kb/docs/AI-POL-001.txt) | Acceptable use of generative AI | all | Only register-listed services, through the company account or tenant, within the data ceiling; personal accounts never allowed; AI features inside contracted SaaS are covered by that contract; signing up with a company email creates no approval; no secrets to any AI service; exceptions only as written |
+| [AI-REG-002](https://github.com/juliaangxy/splunk-agentic-soc-lab/blob/main/kb/docs/AI-REG-002.txt) | Approved AI services register | all | The approved tenants and their data ceilings: ChatGPT Enterprise workspace `splunktshirtco` (Confidential), Microsoft 365 Copilot tenant (Confidential, never Restricted), the registered OpenAI API project `org-STSC-SUPPORT01` (build/app servers only, Internal), and the contracted SaaS with built-in AI (Zoom AI Companion, Salesforce Einstein, ServiceNow Now Assist) |
+| [AI-DATA-003](https://github.com/juliaangxy/splunk-agentic-soc-lab/blob/main/kb/docs/AI-DATA-003.txt) | Data classification standard | all | What Public, Internal, Confidential and Restricted mean, with examples (cardholder data, salaries and unreleased earnings are Restricted); the higher class wins when the label and the content disagree |
+| [AI-EXC-004](https://github.com/juliaangxy/splunk-agentic-soc-lab/blob/main/kb/docs/AI-EXC-004.txt) | Exception: Marketing pilot of Claude Team | marketing | Marketing may use the Claude Team workspace `splunktshirtco-marketing`, Public data only |
+| [AI-EXC-005](https://github.com/juliaangxy/splunk-agentic-soc-lab/blob/main/kb/docs/AI-EXC-005.txt) | Exception: Legal use of DeepL Pro for contracts | legal | Legal may translate contracts in the DeepL Pro enterprise account, up to Confidential |
+| [AI-ESC-006](https://github.com/juliaangxy/splunk-agentic-soc-lab/blob/main/kb/docs/AI-ESC-006.txt) | Generative AI findings: when to escalate | all | When to close (every condition covered) and the six reasons to escalate, including instructions found inside a finding (a manipulation attempt) |
 
-One of them in full, [AI-EXC-004](https://github.com/<LAB_REPO>/blob/main/kb/docs/AI-EXC-004.txt):
+One of them in full, [AI-EXC-004](https://github.com/juliaangxy/splunk-agentic-soc-lab/blob/main/kb/docs/AI-EXC-004.txt):
 
 ```text
 Document: AI-EXC-004 - Exception: Marketing pilot of Claude Team
@@ -28,7 +28,7 @@ Not covered: any Confidential or Restricted data (for example unreleased earning
 department, and any personal Claude account.
 ```
 
-Its metadata, [AI-EXC-004.txt.metadata.json](https://github.com/<LAB_REPO>/blob/main/kb/docs/AI-EXC-004.txt.metadata.json):
+Its metadata, [AI-EXC-004.txt.metadata.json](https://github.com/juliaangxy/splunk-agentic-soc-lab/blob/main/kb/docs/AI-EXC-004.txt.metadata.json):
 
 ```json
 {"metadataAttributes": {"id": "AI-EXC-004", "title": "Exception: Marketing pilot of Claude Team", "doc_type": "exception",

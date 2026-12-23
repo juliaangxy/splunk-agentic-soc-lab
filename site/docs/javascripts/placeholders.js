@@ -6,7 +6,6 @@
   var FIELDS = [
     ["ES_URL", "https://es-xxxx.splunk.show"],
     ["SOAR_URL", "https://soar-xxxx.splunk.show"],
-    ["LAB_REPO", "owner/repo"],
     ["API_BASE_URL", "https://abc123.execute-api.us-east-1.amazonaws.com/lab"],
     ["API_KEY", "your API key"],
     ["CONTAINER_HOST", "option 3 only: 192.168.1.50"],
@@ -16,14 +15,6 @@
 
   function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
   function save(v) { localStorage.setItem(KEY, JSON.stringify(v)); }
-  function derived(v) {  // <REPO> and <OWNER> come from <LAB_REPO>
-    var out = Object.assign({}, v);
-    if (v.LAB_REPO && v.LAB_REPO.indexOf("/") > 0) {
-      out.OWNER = v.LAB_REPO.split("/")[0];
-      out.REPO = v.LAB_REPO.split("/")[1];
-    }
-    return out;
-  }
 
   // Wrap placeholders in one code element, even when syntax highlighting split one across several spans.
   function wrap(code) {
@@ -57,7 +48,7 @@
   }
 
   function fill() {
-    var v = derived(load());
+    var v = load();
     document.querySelectorAll(".md-typeset .ph").forEach(function (s) {
       // Fill code blocks and table values; prose and the first column of a table (where placeholders are defined)
       // keep the placeholder's name.
