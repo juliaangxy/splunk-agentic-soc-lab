@@ -122,3 +122,6 @@
 #lab-values button.lv-clear { background: transparent; color: var(--text-soft); border: 1px solid var(--line-soft); }
 #lab-values .lv-status { font-size: .68rem; color: var(--text-soft); }
 @media (max-width: 600px) { #lab-values .lv-grid { grid-template-columns: 1fr; } }
+/* the lab repo link in the footer */
+html .md-footer-meta.md-typeset .md-copyright__highlight a { color: #FF9CCB; }
+html .md-footer-meta.md-typeset .md-copyright__highlight a:hover { color: #fff; }
