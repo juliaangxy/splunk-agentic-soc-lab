@@ -1,0 +1,9 @@
+{
+  "metadataAttributes": {
+    "id": "AI-ESC-006",
+    "title": "Generative AI findings: when to escalate",
+    "doc_type": "escalation_policy",
+    "subject": "all",
+    "detection": "shadow_ai"
+  }
+}

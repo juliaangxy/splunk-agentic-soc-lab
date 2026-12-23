@@ -1,0 +1,124 @@
+/* Agentic SOC lab: the ASIA AI/ML SWAT site's colours (black base, pink -> violet gradient accent) on MkDocs Material.
+   Palette from aiml-swat docs/assets/css/style.css. */
+
+:root {
+  --ink: #0B0C0E;
+  --ink-2: #16181D;
+  --line-soft: #E3E5EA;
+  --paper-2: #F6F7F9;
+  --text-soft: #5B6270;
+  --pink: #E5197F;
+  --magenta: #C4189B;
+  --violet: #7B2FF2;
+  --cyan: #00A0DF;
+  --lime: #96D700;
+  --grad: linear-gradient(96deg, var(--pink) 0%, var(--magenta) 46%, var(--violet) 100%);
+}
+
+[data-md-color-scheme="default"], [data-md-color-scheme="slate"] {
+  --md-primary-fg-color: var(--ink);
+  --md-primary-fg-color--light: var(--ink-2);
+  --md-primary-fg-color--dark: var(--ink);
+  --md-accent-fg-color: var(--magenta);
+  --md-typeset-a-color: var(--pink);
+  --md-code-bg-color: var(--ink-2);
+  --md-code-fg-color: #E6E8EC;
+  --md-code-hl-color: rgba(229, 25, 127, .18);
+  --md-code-hl-keyword-color: #FF7AB8;
+  --md-code-hl-string-color: #B9E36B;
+  --md-code-hl-name-color: #E6E8EC;
+  --md-code-hl-variable-color: #7FD3F5;
+  --md-code-hl-function-color: #C9A6FF;
+  --md-code-hl-constant-color: #C9A6FF;
+  --md-code-hl-number-color: #FFB86B;
+  --md-code-hl-operator-color: #A9B0BD;
+  --md-code-hl-punctuation-color: #A9B0BD;
+  --md-code-hl-comment-color: #8A92A0;
+  --md-code-hl-generic-color: #A9B0BD;
+}
+/* Mermaid diagrams: Material derives their text from the code colours, which are light here (dark code blocks) */
+[data-md-color-scheme="default"] {
+  --md-mermaid-font-family: inherit;
+  --md-mermaid-node-bg-color: #FCE8F2;
+  --md-mermaid-node-fg-color: #16181D;
+  --md-mermaid-edge-color: #5B6270;
+  --md-mermaid-label-bg-color: #FFFFFF;
+  --md-mermaid-label-fg-color: #16181D;
+  --md-mermaid-sequence-actor-fg-color: #16181D;
+  --md-mermaid-sequence-message-fg-color: #16181D;
+}
+[data-md-color-scheme="slate"] {
+  --md-mermaid-node-bg-color: #2A1424;
+  --md-mermaid-node-fg-color: #F2F3F5;
+  --md-mermaid-edge-color: #A9B0BD;
+  --md-mermaid-label-bg-color: #0F1014;
+  --md-mermaid-label-fg-color: #F2F3F5;
+}
+
+[data-md-color-scheme="slate"] {
+  --md-default-bg-color: #0F1014;
+  --md-code-bg-color: #1C1F25;
+  --line-soft: #2C3038;
+  --paper-2: #16181D;
+}
+
+
+/* ---------- top bar: black, gradient rule under it; logo = the SWAT site's gradient chevron ---------- */
+.chev { display: inline-block; font-weight: 800; font-size: 1.5rem; line-height: 1.2rem; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.md-nav__title .md-nav__button.md-logo .chev { font-size: 2rem; line-height: 2rem; }
+.md-header { background: var(--ink); box-shadow: none; border-bottom: 4px solid transparent; border-image: var(--grad) 1; }
+.md-tabs { background: var(--ink); }
+
+/* ---------- text ---------- */
+.md-typeset ul li::marker, .md-typeset ol li::marker { color: var(--pink); }
+.md-typeset a:hover { color: var(--violet); }
+
+/* ---------- code ---------- */
+.md-typeset :not(pre) > code { background: var(--paper-2); color: inherit; border: 1px solid var(--line-soft); border-radius: 4px; padding: .05em .35em; }
+.md-typeset .md-clipboard { color: #A9B0BD; }
+.md-typeset .md-clipboard:hover { color: var(--pink); }
+
+/* Placeholders: <LIKE_THIS> is yours to replace; filled ones show your value */
+.md-typeset .ph { border-radius: 3px; padding: 0 .15em; font-weight: 700; }
+.md-typeset pre .ph { background: rgba(229, 25, 127, .22); color: #FF9CCB; outline: 1px dashed rgba(229, 25, 127, .7); }
+.md-typeset :not(pre) > code .ph { color: var(--pink); }
+.md-typeset pre .ph.ph-filled { background: rgba(150, 215, 0, .16); color: #C8F06A; outline: 1px solid rgba(150, 215, 0, .45); }
+.md-typeset :not(pre) > code .ph.ph-filled { color: #4C7A00; }
+
+/* ---------- tables: black header row, like the SWAT site ---------- */
+.md-typeset table:not([class]) th { background: var(--ink); color: #fff; }
+.md-typeset table:not([class]) tbody tr:nth-child(even) { background: var(--paper-2); }
+.md-typeset table:not([class]) th code { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.25); color: #fff; }
+.md-typeset table:not([class]) th a { color: #FF9CCB; }
+
+/* ---------- callouts ---------- */
+.md-typeset .admonition.success, .md-typeset details.success { border-color: var(--lime); }
+.md-typeset .success > .admonition-title, .md-typeset .success > summary { background: rgba(150, 215, 0, .1); }
+.md-typeset .success > .admonition-title::before, .md-typeset .success > summary::before { background-color: #6FA300; }
+.md-typeset .admonition.note, .md-typeset details.note, .md-typeset .admonition.info, .md-typeset details.info { border-color: var(--cyan); }
+
+/* ---------- tabs (Part III-B options) ---------- */
+.md-typeset .tabbed-set > input:checked + label, .md-typeset .tabbed-labels > label:hover { color: var(--pink); }
+.md-typeset .tabbed-labels::before { background: var(--grad); }
+
+/* ---------- navigation ---------- */
+.md-nav__link--active, .md-nav__item .md-nav__link--active { color: var(--pink); }
+.md-nav__link:hover { color: var(--magenta); }
+
+/* ---------- footer ---------- */
+.md-footer { background: var(--ink); border-top: 4px solid transparent; border-image: var(--grad) 1; }
+.md-footer-meta { background: #000; }
+
+/* ---------- "Your values" form (Before you start) ---------- */
+#lab-values { margin: 1rem 0 1.4rem; padding: 1rem 1.1rem; border: 1px solid var(--line-soft); border-left: 3px solid transparent; border-image: none; border-radius: 10px; background: var(--paper-2); position: relative; }
+#lab-values::before { content: ""; position: absolute; left: -1px; top: -1px; bottom: -1px; width: 3px; border-radius: 10px 0 0 10px; background: var(--grad); }
+#lab-values h4 { margin: 0 0 .7rem; font-size: .8rem; }
+#lab-values .lv-grid { display: grid; grid-template-columns: max-content 1fr; gap: .45rem .8rem; align-items: center; }
+#lab-values label { font-family: var(--md-code-font-family); font-size: .7rem; font-weight: 700; }
+#lab-values input { width: 100%; padding: .35rem .5rem; font-size: .72rem; border: 1px solid var(--line-soft); border-radius: 6px; background: var(--md-default-bg-color); color: var(--md-default-fg-color); }
+#lab-values input:focus { outline: 2px solid var(--magenta); border-color: transparent; }
+#lab-values .lv-actions { margin-top: .8rem; display: flex; gap: .6rem; align-items: center; }
+#lab-values button { font-weight: 700; font-size: .7rem; padding: .35rem .9rem; border-radius: 6px; border: 0; cursor: pointer; color: #fff; background: var(--grad); }
+#lab-values button.lv-clear { background: transparent; color: var(--text-soft); border: 1px solid var(--line-soft); }
+#lab-values .lv-status { font-size: .68rem; color: var(--text-soft); }
+@media (max-width: 600px) { #lab-values .lv-grid { grid-template-columns: 1fr; } }

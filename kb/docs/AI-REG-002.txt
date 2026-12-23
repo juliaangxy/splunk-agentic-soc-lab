@@ -1,0 +1,22 @@
+Document: AI-REG-002 - Approved AI Services Register
+Owner: AI Governance Council. Status: current.
+
+A. Approved enterprise AI services (all staff, company account only)
+- ChatGPT Enterprise. Tenant: workspace "splunktshirtco", sign-in through company SSO with an @splunktshirtcompany.com
+  account. Data ceiling: Confidential. The consumer ChatGPT service at the same address (chatgpt.com) with any other
+  account or workspace is NOT approved.
+- Microsoft 365 Copilot. Tenant: splunktshirtcompany.onmicrosoft.com. Data ceiling: Confidential. Restricted data
+  (including cardholder data, HR records and unreleased financials) must not be given to Copilot, even inside the tenant.
+
+B. Approved AI API projects (machine use; approval is per project, identified by the OpenAI organization ID)
+- Project support-ticket-summarizer. OpenAI organization ID org-STSC-SUPPORT01. Owner: Support Engineering. Runs only on
+  build and application servers (build-srv-*, app-srv-*) under service account svc-support-ai. Data ceiling: Internal
+  (support ticket text with customer identifiers removed).
+- Any other OpenAI organization ID, or any call made with a personal API key, is not approved.
+
+C. Contracted SaaS with built-in AI features (covered under AI-POL-001 rule 3)
+- Zoom (AI Companion): meeting summaries and transcripts. Tenant splunktshirtcompany. Ceiling: Confidential.
+- Salesforce (Einstein). Ceiling: Confidential.
+- ServiceNow (Now Assist). Ceiling: Confidential.
+
+D. Pilots and team-specific approvals are recorded as exceptions (AI-EXC documents), not here.

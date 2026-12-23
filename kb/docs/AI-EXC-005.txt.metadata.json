@@ -1,0 +1,9 @@
+{
+  "metadataAttributes": {
+    "id": "AI-EXC-005",
+    "title": "Exception: Legal use of DeepL Pro for contracts",
+    "doc_type": "exception",
+    "subject": "legal",
+    "detection": "shadow_ai"
+  }
+}

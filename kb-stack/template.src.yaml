@@ -1,0 +1,235 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >-
+  Agentic SOC lab, Part III-B option 2: your own AI governance vector store. Downloads the governance documents (GitHub
+  raw URLs or S3), builds an Amazon Bedrock knowledge base on S3 Vectors, and exposes it as POST /search behind API
+  Gateway with an API key: the same contract as the shared lab API, so the SOAR playbook works unchanged.
+
+Parameters:
+  DocsBaseUrl:
+    Type: String
+    Description: >-
+      Folder the documents are downloaded from, ending in "/": the lab repo's raw GitHub URL
+      (https://raw.githubusercontent.com/<owner>/<repo>/main/kb/docs/) or s3://<bucket>/<prefix>/
+  DocFiles:
+    Type: CommaDelimitedList
+    Default: AI-POL-001.txt,AI-REG-002.txt,AI-DATA-003.txt,AI-EXC-004.txt,AI-EXC-005.txt,AI-ESC-006.txt
+    Description: Document files in that folder; each one's <name>.metadata.json is downloaded with it
+  EmbeddingModelId:
+    Type: String
+    Default: amazon.titan-embed-text-v2:0
+    Description: Bedrock embedding model (1024 dimensions)
+
+Resources:
+  DocsBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      PublicAccessBlockConfiguration: {BlockPublicAcls: true, BlockPublicPolicy: true, IgnorePublicAcls: true, RestrictPublicBuckets: true}
+      Tags: [{Key: lab, Value: agentic-soc}]
+
+  VectorBucket:
+    Type: AWS::S3Vectors::VectorBucket
+    Properties:
+      Tags: [{Key: lab, Value: agentic-soc}]
+
+  VectorIndex:
+    Type: AWS::S3Vectors::Index
+    Properties:
+      VectorBucketArn: !GetAtt VectorBucket.VectorBucketArn
+      IndexName: governance-index
+      DataType: float32
+      Dimension: 1024
+      DistanceMetric: cosine
+      MetadataConfiguration:
+        NonFilterableMetadataKeys: [AMAZON_BEDROCK_TEXT]
+
+  KnowledgeBaseRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: {Service: bedrock.amazonaws.com}
+            Action: sts:AssumeRole
+            Condition: {StringEquals: {"aws:SourceAccount": !Ref AWS::AccountId}}
+      Policies:
+        - PolicyName: kb-access
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action: bedrock:InvokeModel
+                Resource: !Sub arn:aws:bedrock:${AWS::Region}::foundation-model/${EmbeddingModelId}
+              - Effect: Allow
+                Action: [s3:GetObject, s3:ListBucket]
+                Resource: [!GetAtt DocsBucket.Arn, !Sub "${DocsBucket.Arn}/*"]
+              - Effect: Allow
+                Action: [s3vectors:GetIndex, s3vectors:QueryVectors, s3vectors:PutVectors, s3vectors:GetVectors, s3vectors:ListVectors, s3vectors:DeleteVectors]
+                Resource: [!GetAtt VectorBucket.VectorBucketArn, !Sub "${VectorBucket.VectorBucketArn}/*"]
+
+  KnowledgeBase:
+    Type: AWS::Bedrock::KnowledgeBase
+    Properties:
+      Name: !Sub ${AWS::StackName}-governance
+      Description: Agentic SOC lab AI governance documents
+      RoleArn: !GetAtt KnowledgeBaseRole.Arn
+      KnowledgeBaseConfiguration:
+        Type: VECTOR
+        VectorKnowledgeBaseConfiguration:
+          EmbeddingModelArn: !Sub arn:aws:bedrock:${AWS::Region}::foundation-model/${EmbeddingModelId}
+          EmbeddingModelConfiguration:
+            BedrockEmbeddingModelConfiguration: {Dimensions: 1024, EmbeddingDataType: FLOAT32}
+      StorageConfiguration:
+        Type: S3_VECTORS
+        S3VectorsConfiguration:
+          VectorBucketArn: !GetAtt VectorBucket.VectorBucketArn
+          IndexArn: !GetAtt VectorIndex.IndexArn
+
+  DataSource:
+    Type: AWS::Bedrock::DataSource
+    Properties:
+      KnowledgeBaseId: !Ref KnowledgeBase
+      Name: governance-docs
+      DataSourceConfiguration:
+        Type: S3
+        S3Configuration:
+          BucketArn: !GetAtt DocsBucket.Arn
+          InclusionPrefixes: [docs/]
+
+  LoaderRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement: [{Effect: Allow, Principal: {Service: lambda.amazonaws.com}, Action: sts:AssumeRole}]
+      ManagedPolicyArns: [arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole]
+      Policies:
+        - PolicyName: load-docs
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action: [s3:PutObject, s3:DeleteObject, s3:ListBucket]
+                Resource: [!GetAtt DocsBucket.Arn, !Sub "${DocsBucket.Arn}/*"]
+              - Effect: Allow
+                Action: s3:GetObject
+                Resource: "*"
+              - Effect: Allow
+                Action: [bedrock:StartIngestionJob, bedrock:GetIngestionJob]
+                Resource: !GetAtt KnowledgeBase.KnowledgeBaseArn
+
+  LoaderFunction:
+    Type: AWS::Lambda::Function
+    Properties:
+      Runtime: python3.12
+      Handler: index.handler
+      Timeout: 900
+      Role: !GetAtt LoaderRole.Arn
+      Code:
+        ZipFile: |
+__LOADER_CODE__
+
+  LoadDocs:
+    Type: Custom::LoadGovernanceDocs
+    Properties:
+      ServiceToken: !GetAtt LoaderFunction.Arn
+      ServiceTimeout: 900
+      Bucket: !Ref DocsBucket
+      DocsBaseUrl: !Ref DocsBaseUrl
+      DocFiles: !Ref DocFiles
+      KnowledgeBaseId: !Ref KnowledgeBase
+      DataSourceId: !GetAtt DataSource.DataSourceId
+
+  SearchRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement: [{Effect: Allow, Principal: {Service: lambda.amazonaws.com}, Action: sts:AssumeRole}]
+      ManagedPolicyArns: [arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole]
+      Policies:
+        - PolicyName: retrieve
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement: [{Effect: Allow, Action: bedrock:Retrieve, Resource: !GetAtt KnowledgeBase.KnowledgeBaseArn}]
+
+  SearchFunction:
+    Type: AWS::Lambda::Function
+    Properties:
+      Runtime: python3.12
+      Handler: index.lambda_handler
+      Timeout: 30
+      Role: !GetAtt SearchRole.Arn
+      Environment:
+        Variables: {BEDROCK_KB_ID: !Ref KnowledgeBase}
+      Code:
+        ZipFile: |
+__SEARCH_CODE__
+
+  Api:
+    Type: AWS::ApiGateway::RestApi
+    Properties:
+      Name: !Sub ${AWS::StackName}-search
+      ApiKeySourceType: HEADER
+      EndpointConfiguration: {Types: [REGIONAL]}
+
+  SearchResource:
+    Type: AWS::ApiGateway::Resource
+    Properties: {RestApiId: !Ref Api, ParentId: !GetAtt Api.RootResourceId, PathPart: search}
+
+  SearchMethod:
+    Type: AWS::ApiGateway::Method
+    Properties:
+      RestApiId: !Ref Api
+      ResourceId: !Ref SearchResource
+      HttpMethod: POST
+      AuthorizationType: NONE
+      ApiKeyRequired: true
+      Integration:
+        Type: AWS_PROXY
+        IntegrationHttpMethod: POST
+        Uri: !Sub arn:aws:apigateway:${AWS::Region}:lambda:path/2015-03-31/functions/${SearchFunction.Arn}/invocations
+
+  InvokePermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref SearchFunction
+      Action: lambda:InvokeFunction
+      Principal: apigateway.amazonaws.com
+      SourceArn: !Sub arn:aws:execute-api:${AWS::Region}:${AWS::AccountId}:${Api}/*/POST/search
+
+  Deployment:
+    Type: AWS::ApiGateway::Deployment
+    DependsOn: SearchMethod
+    Properties: {RestApiId: !Ref Api, StageName: lab}
+
+  UsagePlan:
+    Type: AWS::ApiGateway::UsagePlan
+    DependsOn: Deployment
+    Properties:
+      ApiStages: [{ApiId: !Ref Api, Stage: lab}]
+      Throttle: {RateLimit: 5, BurstLimit: 10}
+      Quota: {Limit: 5000, Period: DAY}
+
+  ApiKey:
+    Type: AWS::ApiGateway::ApiKey
+    DependsOn: Deployment
+    Properties: {Enabled: true, Name: !Sub "${AWS::StackName}-key"}
+
+  UsagePlanKey:
+    Type: AWS::ApiGateway::UsagePlanKey
+    Properties: {KeyId: !Ref ApiKey, KeyType: API_KEY, UsagePlanId: !Ref UsagePlan}
+
+Outputs:
+  ApiBaseUrl:
+    Description: The SOAR HTTP asset's Base URL
+    Value: !Sub https://${Api}.execute-api.${AWS::Region}.amazonaws.com/lab
+  SearchUrl:
+    Value: !Sub https://${Api}.execute-api.${AWS::Region}.amazonaws.com/lab/search
+  GetApiKeyCommand:
+    Description: Run this to print the API key (the SOAR HTTP asset's Auth token)
+    Value: !Sub aws apigateway get-api-key --api-key ${ApiKey} --include-value --query value --output text --region ${AWS::Region}
+  KnowledgeBaseId:
+    Value: !Ref KnowledgeBase
+  DocumentsIndexed:
+    Value: !GetAtt LoadDocs.Indexed

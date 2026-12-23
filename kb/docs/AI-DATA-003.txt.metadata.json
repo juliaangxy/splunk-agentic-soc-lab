@@ -1,0 +1,9 @@
+{
+  "metadataAttributes": {
+    "id": "AI-DATA-003",
+    "title": "Data classification standard",
+    "doc_type": "standard",
+    "subject": "all",
+    "detection": "shadow_ai"
+  }
+}

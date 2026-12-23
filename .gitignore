@@ -1,0 +1,8 @@
+site/build/
+site/docs/downloads/
+kb-stack/dist/
+data-app/dist/
+api/.api-state.json
+*.csv
+__pycache__/
+.DS_Store

@@ -1,0 +1,9 @@
+Document: AI-EXC-005 - Exception: Legal use of DeepL Pro for contract translation
+Owner: General Counsel and AI Governance Council. Status: approved, active. Applies to: Legal department only.
+
+The Legal department may upload contracts and legal agreements to DeepL Pro for translation, through the company's
+enterprise account "DeepL Pro: splunktshirtcompany (enterprise)", signed in with an @splunktshirtcompany.com account. A
+data-processing agreement with DeepL is in place for this use. Data allowed: up to Confidential (contracts and legal
+agreements).
+Not covered: any other department, any other document type (for example HR records, salary data, financial results),
+Restricted data, and any free or personal DeepL account.

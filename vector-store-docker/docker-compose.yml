@@ -1,0 +1,16 @@
+# Agentic SOC lab, Part III-B option 3. Run from the agentic-soc-lab folder:
+#   API_KEY=<choose a key> docker compose -f vector-store-docker/docker-compose.yml up -d --build
+services:
+  vector-store:
+    build:
+      context: ..
+      dockerfile: vector-store-docker/Dockerfile
+    image: soclab-vector-store
+    container_name: soclab-vector-store
+    ports:
+      - "5003:8080"
+    environment:
+      API_KEY: ${API_KEY:?set API_KEY}
+      # Optional: load the documents from the lab repo instead of the copy baked into the image
+      # DOCS_BASE_URL: https://raw.githubusercontent.com/<owner>/<repo>/main/kb/docs/
+    restart: unless-stopped

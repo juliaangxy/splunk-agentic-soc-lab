@@ -1,0 +1,17 @@
+Document: AI-POL-001 - Acceptable use of generative AI
+Owner: AI Governance Council (CISO, General Counsel, CIO). Status: in force. Review: annually.
+
+1. Staff may use generative AI only through services listed in the Approved AI Services Register (AI-REG-002), only
+   through the company account or tenant named there, and only for data up to the ceiling the register gives for that
+   service. Data classes are defined in the Data Classification Standard (AI-DATA-003).
+2. Personal accounts are prohibited for company work, even on a service the company has approved. A sign-in with a
+   personal address (for example gmail.com, outlook.com) or to a personal or free workspace is unapproved use, whatever
+   the service.
+3. AI features built into a SaaS product the company already contracts (listed in AI-REG-002, section C) are covered by
+   that vendor's contract and data-processing agreement, as long as the user is signed in with their company account and
+   the data stays within the ceiling for that vendor.
+4. A standalone AI service that is not in the register is unapproved, even if the user signed up with a company email
+   address. Signing up with a company address does not create a contract or a data-processing agreement.
+5. Secrets (passwords, API keys, cloud access keys, private keys) must never be sent to any AI service, approved or not.
+6. Exceptions are valid only when recorded in the AI Exceptions Register (AI-EXC documents), and only within the exact
+   team, account, service, data types and purpose they state.

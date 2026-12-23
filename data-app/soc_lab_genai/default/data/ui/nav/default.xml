@@ -1,0 +1,4 @@
+<nav search_view="search">
+  <view name="send_test_batch" default="true" />
+  <view name="search" />
+</nav>

@@ -1,0 +1,9 @@
+{
+  "metadataAttributes": {
+    "id": "AI-REG-002",
+    "title": "Approved AI services register",
+    "doc_type": "register",
+    "subject": "all",
+    "detection": "shadow_ai"
+  }
+}

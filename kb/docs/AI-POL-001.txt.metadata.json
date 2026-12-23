@@ -1,0 +1,9 @@
+{
+  "metadataAttributes": {
+    "id": "AI-POL-001",
+    "title": "Acceptable use of generative AI",
+    "doc_type": "policy",
+    "subject": "all",
+    "detection": "shadow_ai"
+  }
+}

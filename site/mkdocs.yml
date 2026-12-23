@@ -1,0 +1,62 @@
+site_name: "Agentic SOC lab: AI triage of Shadow AI findings"
+site_description: Hands-on lab with Splunk Enterprise Security, Splunk SOAR, the AI Toolkit's Agent Launchpad and a vector store of AI governance documents.
+docs_dir: docs
+theme:
+  name: material
+  custom_dir: overrides
+  favicon: assets/favicon.svg
+  features:
+    - content.code.copy
+    - content.code.annotate
+    - content.tabs.link
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - navigation.indexes
+    - toc.follow
+    - search.highlight
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle: {icon: material/brightness-7, name: Dark mode}
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle: {icon: material/brightness-4, name: Light mode}
+  icon:
+    repo: fontawesome/brands/github
+extra_css:
+  - stylesheets/extra.css
+extra_javascript:
+  - javascripts/placeholders.js
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc: {permalink: true}
+  - pymdownx.details
+  - pymdownx.keys
+  - pymdownx.mark
+  - pymdownx.inlinehilite
+  - pymdownx.highlight: {anchor_linenums: true}
+  - pymdownx.tabbed: {alternate_style: true}
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+nav:
+  - Overview: index.md
+  - Before you start: setup.md
+  - "Part I: Your own policy analyst agent": part1.md
+  - "Part II: Automation at scale": part2.md
+  - "Part III-A: Suppress the obvious": part3a.md
+  - "Part III-B: Governance-aware triage": part3b.md
+  - Reference:
+      - Expected results: reference/expected-results.md
+      - The governance documents: reference/governance-documents.md
+      - Troubleshooting: reference/troubleshooting.md

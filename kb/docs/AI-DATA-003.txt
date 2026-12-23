@@ -1,0 +1,15 @@
+Document: AI-DATA-003 - Data Classification Standard (summary for AI use)
+Owner: Information Security. Status: current.
+
+- Public: approved for public release. Examples: published press releases, public website content, released marketing
+  material.
+- Internal: routine internal material with low impact if disclosed. Examples: internal how-to guides, support ticket text
+  with customer identifiers removed.
+- Confidential: business information that would harm the company or a customer if disclosed. Examples: sales pipeline
+  and forecasts, customer contracts, legal agreements, meeting content, customer call recordings, draft press releases
+  before approval when they contain no financial results.
+- Restricted: the highest class; disclosure causes serious legal, regulatory or financial harm. Examples: payment card
+  (cardholder) data, employee salary and HR records, unreleased financial results and earnings, secrets and credentials.
+
+A file's data loss prevention (DLP) label reflects this classification. Where the label and the file's evident content
+disagree, the higher class applies.

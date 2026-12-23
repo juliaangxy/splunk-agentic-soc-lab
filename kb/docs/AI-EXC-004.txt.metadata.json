@@ -1,0 +1,9 @@
+{
+  "metadataAttributes": {
+    "id": "AI-EXC-004",
+    "title": "Exception: Marketing pilot of Claude Team",
+    "doc_type": "exception",
+    "subject": "marketing",
+    "detection": "shadow_ai"
+  }
+}

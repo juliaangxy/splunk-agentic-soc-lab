@@ -1,0 +1,58 @@
+<dashboard version="1.1" hideEdit="true">
+  <label>Send a test batch</label>
+  <description>Agentic SOC lab: check your stack, then test each part of the lab with a known set of findings.</description>
+  <row>
+    <panel>
+      <title>Check your stack</title>
+      <html>
+        <p>Everything the lab needs on this stack, checked every minute. <b>OK</b>: ready. <b>FIX</b>: do what the
+        <i>fix</i> column says before you go on. <b>NEXT</b>: you create it later in the lab, fine for now.
+        <b>CHECK</b>: can't be seen from here; your facilitator checks it.</p>
+        <p>Cloud Connect needs a token-signing certificate; this app creates one within a minute of being installed.
+        To do it now: <a class="btn btn-primary" href="search?q=%7C%20soclabtokencert&amp;earliest=-1m&amp;latest=now">Set up the certificate now</a></p>
+      </html>
+      <table>
+        <search>
+          <query>| soclabcheck | table step check status detail fix</query>
+          <earliest>-1m</earliest>
+          <latest>now</latest>
+          <refresh>60s</refresh>
+        </search>
+        <option name="count">20</option>
+        <option name="wrap">true</option>
+        <format type="color" field="status">
+          <colorPalette type="map">{"OK":#53A051,"FIX":#DC4E41,"NEXT":#F8BE34,"CHECK":#708794}</colorPalette>
+        </format>
+      </table>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <title>Send a test batch</title>
+      <html>
+        <p>The lab's data source writes one generative AI event a minute in the background. To test a step, send a
+        <b>test batch</b>: all 14 kinds of event, tagged with a new <code>test_run</code> ID. They arrive over about
+        5 minutes, a few at a time like real traffic, and 12 of them become findings in Mission Control (the other 2 are
+        everyday approved use and never fire), each with <i>Test run: run-xxxxxx</i> in its description. All 12 are
+        there within about 8 minutes.</p>
+        <p><a class="btn btn-primary" href="search?q=%7C%20%60soclab_send_batch%60&amp;earliest=-1m&amp;latest=now">Send a test batch</a></p>
+        <p>The search that opens shows your batch's <code>test_run</code> ID. Send a new batch each time you want to
+        test a change, for example after saving your playbook.</p>
+      </html>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <title>Findings from each test batch</title>
+      <table>
+        <search>
+          <query>`notable` | search search_name="Shadow AI - Generative AI Use With Sensitive Data, Unsanctioned App or Personal Account - Rule" test_run="run-*" | eval closed=if(status_label="Closed", 1, 0), high=if(urgency="high", 1, 0) | stats min(_time) as first_finding count as findings sum(closed) as closed sum(high) as urgency_high by test_run | sort - first_finding | eval first_finding=strftime(first_finding, "%Y-%m-%d %H:%M:%S")</query>
+          <earliest>-24h</earliest>
+          <latest>now</latest>
+          <refresh>60s</refresh>
+        </search>
+        <option name="count">10</option>
+      </table>
+    </panel>
+  </row>
+</dashboard>
