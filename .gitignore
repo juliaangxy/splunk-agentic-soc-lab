@@ -6,3 +6,5 @@ api/.api-state.json
 *.csv
 __pycache__/
 .DS_Store
+*.env
+!*.env.example
