@@ -47,8 +47,8 @@ All three options expose the same API, so the playbook is identical: `POST /sear
        (**Actions > Upload file**), or build it from the repo (it inlines two small Lambda functions):
 
         ```bash
-        git clone https://github.com/<LAB_REPO>.git
-        cd <REPO>
+        git clone https://github.com/juliaangxy/splunk-agentic-soc-lab.git
+        cd splunk-agentic-soc-lab
         python3 kb-stack/build.py
         cp kb-stack/dist/soclab-kb-stack.yaml ~/
         cd ~
@@ -59,7 +59,7 @@ All three options expose the same API, so the playbook is identical: `POST /sear
         ```bash
         aws cloudformation deploy --region us-east-1 --stack-name soclab-kb \
           --template-file soclab-kb-stack.yaml --capabilities CAPABILITY_IAM \
-          --parameter-overrides DocsBaseUrl=https://raw.githubusercontent.com/<LAB_REPO>/main/kb/docs/
+          --parameter-overrides DocsBaseUrl=https://raw.githubusercontent.com/juliaangxy/splunk-agentic-soc-lab/main/kb/docs/
         ```
 
     3. Read the outputs:
@@ -113,8 +113,8 @@ All three options expose the same API, so the playbook is identical: `POST /sear
     1. Choose a key (any long random string): it is your `<API_KEY>`. Build and start the container on that host:
 
         ```bash
-        git clone https://github.com/<LAB_REPO>.git
-        cd <REPO>
+        git clone https://github.com/juliaangxy/splunk-agentic-soc-lab.git
+        cd splunk-agentic-soc-lab
         docker build -f vector-store-docker/Dockerfile -t soclab-vector-store .
         docker run -d --name soclab-vector-store --restart unless-stopped -p 5003:8080 \
           -e API_KEY='<API_KEY>' soclab-vector-store
@@ -132,7 +132,7 @@ All three options expose the same API, so the playbook is identical: `POST /sear
     it. Because it is plain HTTP, the SOAR asset must not verify a server certificate (step 2).
 
     To load the documents straight from the lab repo instead of the copy built into the image, add
-    `-e DOCS_BASE_URL='https://raw.githubusercontent.com/<LAB_REPO>/main/kb/docs/'` to `docker run`.
+    `-e DOCS_BASE_URL='https://raw.githubusercontent.com/juliaangxy/splunk-agentic-soc-lab/main/kb/docs/'` to `docker run`.
 
 ### Test it
 

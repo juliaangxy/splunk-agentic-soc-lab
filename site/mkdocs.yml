@@ -1,6 +1,9 @@
 site_name: "Agentic SOC lab: AI triage of Shadow AI findings"
 site_description: Hands-on lab with Splunk Enterprise Security, Splunk SOAR, the AI Toolkit's Agent Launchpad and a vector store of AI governance documents.
 docs_dir: docs
+repo_url: https://github.com/juliaangxy/splunk-agentic-soc-lab
+repo_name: juliaangxy/splunk-agentic-soc-lab
+edit_uri: ""
 theme:
   name: material
   custom_dir: overrides
