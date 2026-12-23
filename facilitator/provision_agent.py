@@ -1,19 +1,27 @@
 #!/usr/bin/env python3
 """Create (or update) the lab's model agent `shadowaipolicyanalyst` in the AI Toolkit (6.3+) from its definition file,
-over the Splunk management port. Standalone: Python 3 standard library only.
+over Splunk's REST API. Standalone: Python 3 standard library only.
 
-  SPLUNK_PASSWORD=... python3 provision_agent.py --splunk https://<search head>:8089 [--user admin] \\
+  SPLUNK_PASSWORD=... python3 provision_agent.py --splunk https://<search head>[:8089] [--user admin] \\
       [--agent-file ../agents/shadow-ai-policy-analyst.md] [--llm-connection gptoss120b] [--read-roles admin] [--update]
 
 The definition file holds the system prompt (the ```text block after "## System prompt") and the settings in its
 <!--agent ... --> block, including the structured output fields. The LLM connection must already exist in the AI Toolkit
 (the lab uses Splunk Hosted Models, OpenAI GPT-OSS 120B). The agent provisions in Agent Launchpad in a few minutes; this
-script waits until it is Available. --update replaces an existing agent's definition."""
-import argparse, base64, json, os, pathlib, re, ssl, sys, time, urllib.error, urllib.parse, urllib.request
+script waits until it is Available. --update replaces an existing agent's definition.
+--splunk is the search head's management port (https://<host>:8089) where it is reachable, or its Splunk Web address
+(https://<host>, e.g. a Splunk Show stack, where only 443 is open): the script then signs in to Splunk Web and sends the
+same calls through it (facilitator/splunk_rest.py)."""
+import argparse, json, os, pathlib, re, sys, time, urllib.parse
+
+from splunk_rest import Splunk
+import labenv
+
+labenv.load()   # facilitator/lab.env or $SOCLAB_ENV, if present
 
 HERE = pathlib.Path(__file__).resolve().parent
 p = argparse.ArgumentParser()
-p.add_argument("--splunk", required=True, help="https://<host>:8089")
+p.add_argument("--splunk", required=True, help="https://<host>:8089, or the Splunk Web address https://<host>")
 p.add_argument("--user", default="admin")
 p.add_argument("--agent-file", default=str(HERE.parent / "agents" / "shadow-ai-policy-analyst.md"))
 p.add_argument("--llm-connection", help="override the definition's llm_connection")
@@ -22,24 +30,14 @@ p.add_argument("--read-roles", help="comma-separated roles given Read on the age
 p.add_argument("--update", action="store_true")
 p.add_argument("--wait", type=int, default=900, help="seconds to wait for Available")
 a = p.parse_args()
-PW = os.environ.get("SPLUNK_PASSWORD") or sys.exit("set SPLUNK_PASSWORD")
-CTX = ssl._create_unverified_context()
-AUTH = "Basic " + base64.b64encode(("%s:%s" % (a.user, PW)).encode()).decode()
-NS = a.splunk.rstrip("/") + "/servicesNS/%s/Splunk_ML_Toolkit/mltk/agents" % urllib.parse.quote(a.user)
+PW = os.environ.get("SPLUNK_PASSWORD") or sys.exit("set SPLUNK_PASSWORD (in the shell, or in facilitator/lab.env: see lab.env.example)")
+SP = Splunk(a.splunk, a.user, PW)
+print("connected through the", SP.via)
+req = SP.req
+NS = "/servicesNS/%s/Splunk_ML_Toolkit/mltk/agents" % urllib.parse.quote(a.user)
 
 
-def req(method, url, body=None):
-    r = urllib.request.Request(url, data=json.dumps(body).encode() if body is not None else None, method=method,
-                               headers={"Authorization": AUTH, "Content-Type": "application/json"})
-    try:
-        with urllib.request.urlopen(r, context=CTX, timeout=120) as resp:
-            raw = resp.read()
-            return resp.status, json.loads(raw) if raw else {}
-    except urllib.error.HTTPError as e:
-        return e.code, e.read().decode()[:500]
-
-
-KV = a.splunk.rstrip("/") + "/servicesNS/nobody/Splunk_ML_Toolkit/storage/collections/data/"
+KV = "/servicesNS/nobody/Splunk_ML_Toolkit/storage/collections/data/"
 text = pathlib.Path(a.agent_file).read_text()
 cfg = dict(re.findall(r"^(\w+):[ \t]*(.*)$", re.search(r"<!--agent\n(.*?)\n-->", text, re.S).group(1), re.M))
 prompt = re.search(r"## System prompt\s+```text\n(.*?)\n```", text, re.S).group(1)
@@ -50,7 +48,10 @@ conn_name = a.llm_connection or cfg["llm_connection"]
 code, conns = req("GET", KV + "aitk_llm_connection?output_mode=json&query=" + urllib.parse.quote(json.dumps({"name": conn_name})))
 conn = conns[0] if isinstance(conns, list) and conns else None
 if not conn:
-    sys.exit("LLM connection %r not found in the AI Toolkit (create it first under Connections)" % conn_name)
+    code, allc = req("GET", KV + "aitk_llm_connection?output_mode=json")
+    names = ", ".join("%s (%s %s)" % (c.get("name"), c.get("provider"), c.get("model")) for c in allc) if isinstance(allc, list) else "?"
+    sys.exit("LLM connection %r not found in the AI Toolkit (create it first under Connections, or pass "
+             "--llm-connection). Connections on this stack: %s" % (conn_name, names or "none"))
 body = {
     "name": cfg["name"], "description": cfg.get("description", ""), "system_prompt": prompt,
     "llm": {"provider": conn.get("provider"), "model": conn.get("model"), "connection_name": conn_name,

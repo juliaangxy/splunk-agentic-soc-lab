@@ -15,6 +15,10 @@ Splunk app). With --api-base-url (and SOCLAB_API_KEY), the HTTP asset `soclab_ap
 token name x-api-key, auth token = the key. Point it at whichever vector-store option you use."""
 import argparse, base64, io, json, os, pathlib, ssl, sys, tarfile, urllib.error, urllib.request
 
+import labenv
+
+labenv.load()   # facilitator/lab.env or $SOCLAB_ENV, if present
+
 HERE = pathlib.Path(__file__).resolve().parent
 p = argparse.ArgumentParser()
 p.add_argument("--soar", required=True, help="https://<soar host>")
@@ -23,7 +27,7 @@ p.add_argument("--variant", default="splunk_app", choices=["splunk_app", "http"]
 p.add_argument("--playbooks", default="shadow_ai_policy_analysis_part2,shadow_ai_policy_analysis_part3b")
 p.add_argument("--api-base-url", help="vector-store API base URL for the soclab_api asset")
 a = p.parse_args()
-PW = os.environ.get("SOAR_PASSWORD") or sys.exit("set SOAR_PASSWORD")
+PW = os.environ.get("SOAR_PASSWORD") or sys.exit("set SOAR_PASSWORD (in the shell, or in facilitator/lab.env: see lab.env.example)")
 CTX = ssl._create_unverified_context()
 AUTH = "Basic " + base64.b64encode(("%s:%s" % (a.user, PW)).encode()).decode()
 PB_DIR = HERE.parent / "soar" / "playbook" / a.variant
@@ -49,7 +53,7 @@ for name in [n.strip() for n in a.playbooks.split(",") if n.strip()]:
     print("%s: %s | id %s, passed validation %s" % (name, out.get("message", out), pb.get("id"), pb.get("passed_validation")))
 
 if a.api_base_url:
-    key = os.environ.get("SOCLAB_API_KEY") or sys.exit("set SOCLAB_API_KEY for the soclab_api asset")
+    key = os.environ.get("SOCLAB_API_KEY") or sys.exit("set SOCLAB_API_KEY for the soclab_api asset (in the shell, or in facilitator/lab.env)")
     http_app = next(x for x in rest("/rest/app?page_size=0")["data"] if x["name"] == "HTTP")
     cfg = {"base_url": a.api_base_url.rstrip("/"), "auth_token_name": "x-api-key", "auth_token": key,
            "verify_server_cert": a.api_base_url.startswith("https"), "timeout": 60}

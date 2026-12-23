@@ -10,7 +10,7 @@ Replace every `<PLACEHOLDER>` before running a command.
 |---|---|
 | `<LAB_REPO>` | The public lab repo, `<OWNER>/<REPO>` |
 | `<AWS_REGION>` | Region for the shared vector store, with Bedrock Titan Text Embeddings V2 (tested: `us-east-1`) |
-| `<SH_HOST>` | A lab stack's ES search head host name (management port 8089) |
+| `<SH_HOST>` | A lab stack's ES search head host name, as in its Splunk Web address |
 | `<SOAR_HOST>` | That stack's SOAR host name |
 | `<API_BASE_URL>` | The shared vector store's `ApiBaseUrl` output |
 
@@ -103,19 +103,52 @@ Variants: `splunk_app` (Splunk Show: the agent search runs through the Splunk ap
 as in the manual) and `http` (for a SOAR without the Splunk app: an HTTP asset `splunk_rest` to the search head's REST
 API). Both are validated.
 
-Provision them (Python 3 standard library only; the passwords come from the environment, never the command line):
+Provision them (Python 3 standard library only). The scripts take the passwords and the key from environment variables,
+never from the command line: `SPLUNK_PASSWORD` (ES admin), `SOAR_PASSWORD` (SOAR admin) and `SOCLAB_API_KEY` (a
+participant key, for the `soclab_api` asset). Set them in one of two ways.
+
+**A settings file (set once).** Copy the template, fill it in, and make it readable only by you:
 
 ```bash
-export SPLUNK_PASSWORD='<ES_ADMIN_PASSWORD>'
-export SOAR_PASSWORD='<SOAR_ADMIN_PASSWORD>'
-export SOCLAB_API_KEY='<A_PARTICIPANT_KEY>'
-python3 facilitator/provision_agent.py --splunk https://<SH_HOST>:8089 --llm-connection gptoss120b --read-roles admin
-python3 facilitator/provision_playbooks.py --soar https://<SOAR_HOST> --variant splunk_app --api-base-url <API_BASE_URL>
-python3 facilitator/provision_es.py --splunk https://<SH_HOST>:8089 rule --playbooks shadow_ai_policy_analysis_part3b
-python3 facilitator/provision_es.py --splunk https://<SH_HOST>:8089 suppression
-python3 facilitator/provision_es.py --splunk https://<SH_HOST>:8089 status
+cp facilitator/lab.env.example facilitator/lab.env && chmod 600 facilitator/lab.env
 ```
 
+```text
+SPLUNK_PASSWORD=<ES_ADMIN_PASSWORD>
+SOAR_PASSWORD=<SOAR_ADMIN_PASSWORD>
+SOCLAB_API_KEY=<A_PARTICIPANT_KEY>
+```
+
+The scripts read `facilitator/lab.env` by themselves. For several stacks (each has its own passwords), keep one file
+per stack anywhere and choose it before each stack's commands, for example `export SOCLAB_ENV=~/soclab/stack-07.env`.
+A file other users can read is refused, and a variable set in your shell wins over the file. `*.env` files are
+git-ignored; never commit a filled-in copy.
+
+**Or type them for this shell session.** `read -rs` asks for each without showing it or keeping it in the shell
+history:
+
+```bash
+printf 'ES admin password: ';   read -rs SPLUNK_PASSWORD; echo
+printf 'SOAR admin password: '; read -rs SOAR_PASSWORD;   echo
+printf 'A participant key: ';   read -rs SOCLAB_API_KEY;  echo
+export SPLUNK_PASSWORD SOAR_PASSWORD SOCLAB_API_KEY
+```
+
+Then run:
+
+```bash
+python3 facilitator/provision_agent.py --splunk https://<SH_HOST> --llm-connection gptoss120b --read-roles admin
+python3 facilitator/provision_playbooks.py --soar https://<SOAR_HOST> --variant splunk_app --api-base-url <API_BASE_URL>
+python3 facilitator/provision_es.py --splunk https://<SH_HOST> rule --playbooks shadow_ai_policy_analysis_part3b
+python3 facilitator/provision_es.py --splunk https://<SH_HOST> suppression
+python3 facilitator/provision_es.py --splunk https://<SH_HOST> status
+```
+
+- `--splunk` takes the search head's Splunk Web address. On Splunk Show only 443 is open, so the scripts sign in to
+  Splunk Web as a browser does and send their REST calls through it (`facilitator/splunk_rest.py`). Where the
+  management port is reachable (your own Splunk), `https://<SH_HOST>:8089` works too, with basic auth. Tested through
+  Splunk Web on a Splunk Show stack: reads, form posts, deletes, and an agent created to **Available** with Read for
+  `admin`.
 - `provision_agent.py` waits until the agent is **Available** (a few minutes); `--update` replaces an existing
   definition. `--read-roles admin` gives Read to the role of `soar_admin`, the account the Splunk Show SOAR asset
   signs in with; omit it for the definition's `soar_agent_runner`.

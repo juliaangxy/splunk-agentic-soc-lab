@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""ES-side provisioning for the lab's reference setup, over the Splunk management port. Standalone: Python 3 standard
-library only.
+"""ES-side provisioning for the lab's reference setup, over Splunk's REST API. Standalone: Python 3 standard library
+only.
 
-  SPLUNK_PASSWORD=... python3 provision_es.py --splunk https://<search head>:8089 rule [--playbooks shadow_ai_policy_analysis_part2]
-  SPLUNK_PASSWORD=... python3 provision_es.py --splunk https://<search head>:8089 suppression
-  SPLUNK_PASSWORD=... python3 provision_es.py --splunk https://<search head>:8089 status
+  SPLUNK_PASSWORD=... python3 provision_es.py --splunk https://<search head>[:8089] rule [--playbooks shadow_ai_policy_analysis_part2]
+  SPLUNK_PASSWORD=... python3 provision_es.py --splunk https://<search head>[:8089] suppression
+  SPLUNK_PASSWORD=... python3 provision_es.py --splunk https://<search head>[:8089] status
 
 rule         The Mission Control automation rule "shadow_ai_policy_analysis": finding created by the Shadow AI detection -> the given
              SOAR playbooks (a detection can belong to only one rule, so several playbooks go in one rule). Replaces the
@@ -13,39 +13,36 @@ suppression  The Part III-A reference suppression shadow_ai_low_risk_corporate: 
              app instance with no DLP match. (Needs the ES capability edit_suppressions, e.g. role ess_admin.)
 remove-rule  Delete the automation rule --rule-name (a detection can be in only one rule: remove an old rule before
              creating one under a new name).
-status       Show both."""
-import argparse, base64, json, os, ssl, sys, urllib.error, urllib.parse, urllib.request
+status       Show both.
+--splunk is the search head's management port (https://<host>:8089) where it is reachable, or its Splunk Web address
+(https://<host>, e.g. a Splunk Show stack, where only 443 is open): the script then signs in to Splunk Web and sends the
+same calls through it (facilitator/splunk_rest.py)."""
+import argparse, os, sys, urllib.parse
+
+from splunk_rest import Splunk
+import labenv
+
+labenv.load()   # facilitator/lab.env or $SOCLAB_ENV, if present
 
 DETECTION = "Shadow AI - Generative AI Use With Sensitive Data, Unsanctioned App or Personal Account - Rule"
 SUPPRESSION = "notable_suppression-shadow_ai_low_risk_corporate"
 SUPPRESSION_SEARCH = ('source="%s" (dlp_label="Public" OR dlp_label="Internal") instance_type="corporate" dlp_matches="none"' % DETECTION)
 p = argparse.ArgumentParser()
-p.add_argument("--splunk", required=True, help="https://<host>:8089")
+p.add_argument("--splunk", required=True, help="https://<host>:8089, or the Splunk Web address https://<host>")
 p.add_argument("--user", default="admin")
 p.add_argument("action", choices=["rule", "remove-rule", "suppression", "status"])
 p.add_argument("--playbooks", default="shadow_ai_policy_analysis_part2", help="comma list of SOAR playbooks (repo local)")
 p.add_argument("--rule-name", default="shadow_ai_policy_analysis")
 a = p.parse_args()
-PW = os.environ.get("SPLUNK_PASSWORD") or sys.exit("set SPLUNK_PASSWORD")
-CTX = ssl._create_unverified_context()
-AUTH = "Basic " + base64.b64encode(("%s:%s" % (a.user, PW)).encode()).decode()
-BASE = a.splunk.rstrip("/")
-RULES = BASE + "/servicesNS/nobody/missioncontrol/v1/automation_rule"
+PW = os.environ.get("SPLUNK_PASSWORD") or sys.exit("set SPLUNK_PASSWORD (in the shell, or in facilitator/lab.env: see lab.env.example)")
+SP = Splunk(a.splunk, a.user, PW)
+print("connected through the", SP.via)
+BASE = ""
+RULES = "/servicesNS/nobody/missioncontrol/v1/automation_rule"
 
 
-def req(method, url, body=None, form=None):
-    data, ctype = None, "application/json"
-    if body is not None:
-        data = json.dumps(body).encode()
-    if form is not None:
-        data, ctype = urllib.parse.urlencode(form).encode(), "application/x-www-form-urlencoded"
-    r = urllib.request.Request(url, data=data, method=method, headers={"Authorization": AUTH, "Content-Type": ctype})
-    try:
-        with urllib.request.urlopen(r, context=CTX, timeout=90) as resp:
-            raw = resp.read()
-            return resp.status, (json.loads(raw) if raw.strip().startswith(b"{") else raw.decode()[:300])
-    except urllib.error.HTTPError as e:
-        return e.code, e.read().decode()[:400]
+def req(method, path, body=None, form=None):
+    return SP.req(method, path, body=body, form=form, timeout=90)
 
 
 def status():
