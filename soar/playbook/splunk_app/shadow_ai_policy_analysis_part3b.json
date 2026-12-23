@@ -1,0 +1,579 @@
+{
+  "blockly": false,
+  "blockly_xml": "<xml></xml>",
+  "category": "Uncategorized",
+  "coa": {
+    "data": {
+      "description": "Agentic SOC lab Part III-B (false-positive detection): retrieve the governance documents, the agent decides, close or escalate.",
+      "edges": [
+        {
+          "id": "port_0_to_port_1",
+          "sourceNode": "0",
+          "sourcePort": "0_out",
+          "targetNode": "1",
+          "targetPort": "1_in"
+        },
+        {
+          "id": "port_1_to_port_2",
+          "sourceNode": "1",
+          "sourcePort": "1_out",
+          "targetNode": "2",
+          "targetPort": "2_in"
+        },
+        {
+          "id": "port_2_to_port_3",
+          "sourceNode": "2",
+          "sourcePort": "2_out",
+          "targetNode": "3",
+          "targetPort": "3_in"
+        },
+        {
+          "id": "port_3_to_port_4",
+          "sourceNode": "3",
+          "sourcePort": "3_out",
+          "targetNode": "4",
+          "targetPort": "4_in"
+        },
+        {
+          "id": "port_4_to_port_5",
+          "sourceNode": "4",
+          "sourcePort": "4_out",
+          "targetNode": "5",
+          "targetPort": "5_in"
+        },
+        {
+          "id": "port_5_to_port_6",
+          "sourceNode": "5",
+          "sourcePort": "5_out",
+          "targetNode": "6",
+          "targetPort": "6_in"
+        },
+        {
+          "id": "port_5_to_port_9",
+          "sourceNode": "5",
+          "sourcePort": "5_out",
+          "targetNode": "9",
+          "targetPort": "9_in"
+        },
+        {
+          "id": "port_6_to_port_7",
+          "sourceNode": "6",
+          "sourcePort": "6_out",
+          "targetNode": "7",
+          "targetPort": "7_in"
+        },
+        {
+          "id": "port_7_to_port_8",
+          "sourceNode": "7",
+          "sourcePort": "7_out",
+          "targetNode": "8",
+          "targetPort": "8_in"
+        },
+        {
+          "id": "port_8_to_port_12",
+          "sourceNode": "8",
+          "sourcePort": "8_out",
+          "targetNode": "12",
+          "targetPort": "12_in"
+        },
+        {
+          "id": "port_9_to_port_10",
+          "sourceNode": "9",
+          "sourcePort": "9_out",
+          "targetNode": "10",
+          "targetPort": "10_in"
+        },
+        {
+          "id": "port_10_to_port_11",
+          "sourceNode": "10",
+          "sourcePort": "10_out",
+          "targetNode": "11",
+          "targetPort": "11_in"
+        },
+        {
+          "id": "port_11_to_port_12",
+          "sourceNode": "11",
+          "sourcePort": "11_out",
+          "targetNode": "12",
+          "targetPort": "12_in"
+        }
+      ],
+      "globalCustomCode": "import phantom.rules as phantom\nimport json\nfrom datetime import datetime, timedelta\n",
+      "hash": "6dfefeaabd22bdedb5efa054833ea9b7a35c07d8",
+      "nodes": {
+        "0": {
+          "customCode": "def on_start(container):\n    phantom.debug(\"on_start() called\")\n\n    format_search_body(container=container)\n\n    return\n\n",
+          "data": {
+            "advanced": {
+              "join": []
+            },
+            "functionName": "on_start",
+            "id": "0",
+            "type": "start"
+          },
+          "errors": {},
+          "id": "0",
+          "type": "start",
+          "warnings": {},
+          "x": 200,
+          "y": 0
+        },
+        "1": {
+          "customCode": "def format_search_body(action=None, success=None, container=None, results=None, handle=None, filtered_artifacts=None, filtered_results=None, custom_function=None, loop_state_json=None, **kwargs):\n    phantom.debug(\"format_search_body() called\")\n\n    template = \"\"\"{{\"query\": \"{0}\", \"department\": \"{1}\"}}\"\"\"\n\n    # parameter list for template variable replacement\n    parameters = [\n        \"finding:consolidated_findings.rule_description\",\n        \"finding:consolidated_findings.department\"\n    ]\n\n    phantom.format(container=container, template=template, parameters=parameters, name=\"format_search_body\")\n\n    retrieve(container=container)\n\n    return\n\n",
+          "data": {
+            "advanced": {
+              "customName": "format search body",
+              "customNameId": 0,
+              "description": "Format block: the /search request body (finding description, department).",
+              "join": [],
+              "note": "Format block: the /search request body (finding description, department)."
+            },
+            "functionId": 1,
+            "functionName": "format_search_body",
+            "inputParameters": [],
+            "outputVariables": [],
+            "id": "1",
+            "type": "code"
+          },
+          "errors": {},
+          "id": "1",
+          "type": "code",
+          "warnings": {},
+          "x": 200,
+          "y": 150
+        },
+        "2": {
+          "customCode": "def retrieve(action=None, success=None, container=None, results=None, handle=None, filtered_artifacts=None, filtered_results=None, custom_function=None, loop_state_json=None, **kwargs):\n    phantom.debug(\"retrieve() called\")\n\n    format_search_body = phantom.get_format_data(name=\"format_search_body\")\n\n    parameters = []\n\n    if format_search_body is not None:\n        parameters.append({\n            \"body\": format_search_body,\n            \"headers\": \"{\\\"Content-Type\\\": \\\"application/json\\\"}\",\n            \"location\": \"/search\",\n        })\n\n    phantom.act(\"post data\", parameters=parameters, name=\"retrieve\", assets=[\"soclab_api\"], callback=format_agent_query)\n\n    return\n\n",
+          "data": {
+            "advanced": {
+              "customName": "retrieve",
+              "customNameId": 0,
+              "description": "Retrieve the governance documents for the department from the vector store.",
+              "join": [],
+              "note": "Retrieve the governance documents for the department from the vector store."
+            },
+            "functionId": 2,
+            "functionName": "retrieve",
+            "action": "post data",
+            "actionType": "generic",
+            "connector": "HTTP",
+            "connectorConfigs": [
+              "soclab_api"
+            ],
+            "connectorId": "290b7499-0374-4930-9cdc-5e9b05d65827",
+            "connectorVersion": "v1",
+            "loop": {
+              "enabled": false,
+              "exitAfterUnit": "m",
+              "exitAfterValue": 10,
+              "exitConditionEnabled": false,
+              "exitLoopAfter": 2,
+              "pauseUnit": "m",
+              "pauseValue": 2
+            },
+            "parameters": {
+              "location": "/search",
+              "body": "format_search_body:formatted_data",
+              "headers": "{\"Content-Type\": \"application/json\"}"
+            },
+            "requiredParameters": [
+              {
+                "data_type": "string",
+                "field": "location"
+              }
+            ],
+            "id": "2",
+            "type": "action"
+          },
+          "errors": {},
+          "id": "2",
+          "type": "action",
+          "warnings": {},
+          "x": 200,
+          "y": 300
+        },
+        "3": {
+          "customCode": "def format_agent_query(action=None, success=None, container=None, results=None, handle=None, filtered_artifacts=None, filtered_results=None, custom_function=None, loop_state_json=None, **kwargs):\n    phantom.debug(\"format_agent_query() called\")\n\n    template = \"\"\"| aiagent agent_name=\"shadowaipolicyanalyst\" prompt=\"Finding: {0} Department: {1} Governance documents: {2}\" | spath input=result_1\"\"\"\n\n    # parameter list for template variable replacement\n    parameters = [\n        \"finding:consolidated_findings.rule_description\",\n        \"finding:consolidated_findings.department\",\n        \"retrieve:action_result.data.*.parsed_response_body.prompt_text\"\n    ]\n\n    phantom.format(container=container, template=template, parameters=parameters, name=\"format_agent_query\")\n\n    run_agent(container=container)\n\n    return\n\n",
+          "data": {
+            "advanced": {
+              "customName": "format agent query",
+              "customNameId": 0,
+              "description": "Format block: the agent search with the finding and the documents.",
+              "join": [],
+              "note": "Format block: the agent search with the finding and the documents."
+            },
+            "functionId": 3,
+            "functionName": "format_agent_query",
+            "inputParameters": [],
+            "outputVariables": [],
+            "id": "3",
+            "type": "code"
+          },
+          "errors": {},
+          "id": "3",
+          "type": "code",
+          "warnings": {},
+          "x": 200,
+          "y": 450
+        },
+        "4": {
+          "customCode": "def run_agent(action=None, success=None, container=None, results=None, handle=None, filtered_artifacts=None, filtered_results=None, custom_function=None, loop_state_json=None, **kwargs):\n    phantom.debug(\"run_agent() called\")\n\n    format_agent_query = phantom.get_format_data(name=\"format_agent_query\")\n\n    parameters = []\n\n    if format_agent_query is not None:\n        parameters.append({\n            \"query\": format_agent_query,\n            \"command\": \"| makeresults\",\n        })\n\n    phantom.act(\"run query\", parameters=parameters, name=\"run_agent\", assets=[\"splunk\"], callback=decision_1)\n\n    return\n\n",
+          "data": {
+            "advanced": {
+              "customName": "run agent",
+              "customNameId": 0,
+              "description": "Run the Launchpad agent through the Splunk app (structured output: verdict, reason, cited_documents).",
+              "join": [],
+              "note": "Run the Launchpad agent through the Splunk app (structured output: verdict, reason, cited_documents)."
+            },
+            "functionId": 4,
+            "functionName": "run_agent",
+            "action": "run query",
+            "actionType": "investigate",
+            "connector": "Splunk",
+            "connectorConfigs": [
+              "splunk"
+            ],
+            "connectorId": "91883aa8-9c81-470b-97a1-5d8f7995f560",
+            "connectorVersion": "v1",
+            "loop": {
+              "enabled": false,
+              "exitAfterUnit": "m",
+              "exitAfterValue": 10,
+              "exitConditionEnabled": false,
+              "exitLoopAfter": 2,
+              "pauseUnit": "m",
+              "pauseValue": 2
+            },
+            "parameters": {
+              "query": "format_agent_query:formatted_data",
+              "command": "| makeresults"
+            },
+            "requiredParameters": [
+              {
+                "data_type": "string",
+                "field": "query"
+              }
+            ],
+            "id": "4",
+            "type": "action"
+          },
+          "errors": {},
+          "id": "4",
+          "type": "action",
+          "warnings": {},
+          "x": 200,
+          "y": 600
+        },
+        "5": {
+          "customCode": "def decision_1(action=None, success=None, container=None, results=None, handle=None, filtered_artifacts=None, filtered_results=None, custom_function=None, loop_state_json=None, **kwargs):\n    phantom.debug(\"decision_1() called\")\n\n    # check for 'if' condition 1\n    found_match_1 = phantom.decision(\n        container=container,\n        conditions=[\n            [\"run_agent:action_result.data.*.verdict\", \"==\", \"CLOSE_FALSE_POSITIVE\"]\n        ],\n        delimiter=None)\n\n    # call connected blocks if condition 1 matched\n    if found_match_1:\n        format_fp_note(action=action, success=success, container=container, results=results, handle=handle)\n        return\n\n    # check for 'else' condition 2\n    format_esc_note(action=action, success=success, container=container, results=results, handle=handle)\n\n    return\n\n",
+          "data": {
+            "advanced": {
+              "customName": "decision 1",
+              "customNameId": 0,
+              "description": "Decision: the agent's verdict == CLOSE_FALSE_POSITIVE.",
+              "join": [],
+              "note": "Decision: the agent's verdict == CLOSE_FALSE_POSITIVE."
+            },
+            "functionId": 5,
+            "functionName": "decision_1",
+            "inputParameters": [],
+            "outputVariables": [],
+            "id": "5",
+            "type": "code"
+          },
+          "errors": {},
+          "id": "5",
+          "type": "code",
+          "warnings": {},
+          "x": 200,
+          "y": 750
+        },
+        "6": {
+          "customCode": "def format_fp_note(action=None, success=None, container=None, results=None, handle=None, filtered_artifacts=None, filtered_results=None, custom_function=None, loop_state_json=None, **kwargs):\n    phantom.debug(\"format_fp_note() called\")\n\n    template = \"\"\"Verdict (agent shadowaipolicyanalyst): close as false positive. {0} Governance documents retrieved: {1}.\"\"\"\n\n    # parameter list for template variable replacement\n    parameters = [\n        \"run_agent:action_result.data.*.reason\",\n        \"retrieve:action_result.data.*.parsed_response_body.document_ids\"\n    ]\n\n    phantom.format(container=container, template=template, parameters=parameters, name=\"format_fp_note\")\n\n    add_fp_note(container=container)\n\n    return\n\n",
+          "data": {
+            "advanced": {
+              "customName": "format fp note",
+              "customNameId": 0,
+              "description": "Format block: the false-positive note.",
+              "join": [],
+              "note": "Format block: the false-positive note."
+            },
+            "functionId": 6,
+            "functionName": "format_fp_note",
+            "inputParameters": [],
+            "outputVariables": [],
+            "id": "6",
+            "type": "code"
+          },
+          "errors": {},
+          "id": "6",
+          "type": "code",
+          "warnings": {},
+          "x": 200,
+          "y": 900
+        },
+        "7": {
+          "customCode": "def add_fp_note(action=None, success=None, container=None, results=None, handle=None, filtered_artifacts=None, filtered_results=None, custom_function=None, loop_state_json=None, **kwargs):\n    phantom.debug(\"add_fp_note() called\")\n\n    finding_data = phantom.collect2(container=container, datapath=[\"finding:id\"])\n    format_fp_note = phantom.get_format_data(name=\"format_fp_note\")\n\n    parameters = []\n\n    for finding_data_item in finding_data:\n        if finding_data_item[0] is not None and format_fp_note is not None:\n            parameters.append({\n                \"id\": finding_data_item[0],\n                \"title\": \"AI policy analysis: false positive\",\n                \"content\": format_fp_note,\n            })\n\n    phantom.act(\"add finding or investigation note\", parameters=parameters, name=\"add_fp_note\", assets=[\"builtin_mc_connector\"], callback=close_finding)\n\n    return\n\n",
+          "data": {
+            "advanced": {
+              "customName": "add fp note",
+              "customNameId": 0,
+              "description": "Note on the finding.",
+              "join": [],
+              "note": "Note on the finding."
+            },
+            "functionId": 7,
+            "functionName": "add_fp_note",
+            "action": "add finding or investigation note",
+            "actionType": "post",
+            "connector": "Enterprise Security",
+            "connectorConfigs": [
+              "builtin_mc_connector"
+            ],
+            "connectorId": "7e971d03-6ae7-4429-b4e1-cf461003e75b",
+            "connectorVersion": "v1",
+            "loop": {
+              "enabled": false,
+              "exitAfterUnit": "m",
+              "exitAfterValue": 10,
+              "exitConditionEnabled": false,
+              "exitLoopAfter": 2,
+              "pauseUnit": "m",
+              "pauseValue": 2
+            },
+            "parameters": {
+              "id": "finding:id",
+              "title": "AI policy analysis: false positive",
+              "content": "format_fp_note:formatted_data"
+            },
+            "requiredParameters": [
+              {
+                "data_type": "string",
+                "field": "id"
+              }
+            ],
+            "id": "7",
+            "type": "enterpriseSecurity"
+          },
+          "errors": {},
+          "id": "7",
+          "type": "enterpriseSecurity",
+          "warnings": {},
+          "x": 200,
+          "y": 1050
+        },
+        "8": {
+          "customCode": "def close_finding(action=None, success=None, container=None, results=None, handle=None, filtered_artifacts=None, filtered_results=None, custom_function=None, loop_state_json=None, **kwargs):\n    phantom.debug(\"close_finding() called\")\n\n    finding_data = phantom.collect2(container=container, datapath=[\"finding:id\"])\n\n    parameters = []\n\n    for finding_data_item in finding_data:\n        if finding_data_item[0] is not None:\n            parameters.append({\n                \"id\": finding_data_item[0],\n                \"status\": \"5\",\n                \"disposition\": \"disposition:2\",\n            })\n\n    phantom.act(\"update finding or investigation\", parameters=parameters, name=\"close_finding\", assets=[\"builtin_mc_connector\"])\n\n    return\n\n",
+          "data": {
+            "advanced": {
+              "customName": "close finding",
+              "customNameId": 0,
+              "description": "Close as Benign Positive - Suspicious But Expected.",
+              "join": [],
+              "note": "Close as Benign Positive - Suspicious But Expected."
+            },
+            "functionId": 8,
+            "functionName": "close_finding",
+            "action": "update finding or investigation",
+            "actionType": "post",
+            "connector": "Enterprise Security",
+            "connectorConfigs": [
+              "builtin_mc_connector"
+            ],
+            "connectorId": "7e971d03-6ae7-4429-b4e1-cf461003e75b",
+            "connectorVersion": "v1",
+            "loop": {
+              "enabled": false,
+              "exitAfterUnit": "m",
+              "exitAfterValue": 10,
+              "exitConditionEnabled": false,
+              "exitLoopAfter": 2,
+              "pauseUnit": "m",
+              "pauseValue": 2
+            },
+            "parameters": {
+              "id": "finding:id",
+              "status": "5",
+              "disposition": "disposition:2"
+            },
+            "requiredParameters": [
+              {
+                "data_type": "string",
+                "field": "id"
+              }
+            ],
+            "id": "8",
+            "type": "enterpriseSecurity"
+          },
+          "errors": {},
+          "id": "8",
+          "type": "enterpriseSecurity",
+          "warnings": {},
+          "x": 200,
+          "y": 1200
+        },
+        "9": {
+          "customCode": "def format_esc_note(action=None, success=None, container=None, results=None, handle=None, filtered_artifacts=None, filtered_results=None, custom_function=None, loop_state_json=None, **kwargs):\n    phantom.debug(\"format_esc_note() called\")\n\n    template = \"\"\"Verdict (agent shadowaipolicyanalyst): escalate. {0} Governance documents retrieved: {1}. An analyst must review this finding.\"\"\"\n\n    # parameter list for template variable replacement\n    parameters = [\n        \"run_agent:action_result.data.*.reason\",\n        \"retrieve:action_result.data.*.parsed_response_body.document_ids\"\n    ]\n\n    phantom.format(container=container, template=template, parameters=parameters, name=\"format_esc_note\")\n\n    add_esc_note(container=container)\n\n    return\n\n",
+          "data": {
+            "advanced": {
+              "customName": "format esc note",
+              "customNameId": 0,
+              "description": "Format block: the escalation note.",
+              "join": [],
+              "note": "Format block: the escalation note."
+            },
+            "functionId": 9,
+            "functionName": "format_esc_note",
+            "inputParameters": [],
+            "outputVariables": [],
+            "id": "9",
+            "type": "code"
+          },
+          "errors": {},
+          "id": "9",
+          "type": "code",
+          "warnings": {},
+          "x": 580,
+          "y": 900
+        },
+        "10": {
+          "customCode": "def add_esc_note(action=None, success=None, container=None, results=None, handle=None, filtered_artifacts=None, filtered_results=None, custom_function=None, loop_state_json=None, **kwargs):\n    phantom.debug(\"add_esc_note() called\")\n\n    finding_data = phantom.collect2(container=container, datapath=[\"finding:id\"])\n    format_esc_note = phantom.get_format_data(name=\"format_esc_note\")\n\n    parameters = []\n\n    for finding_data_item in finding_data:\n        if finding_data_item[0] is not None and format_esc_note is not None:\n            parameters.append({\n                \"id\": finding_data_item[0],\n                \"title\": \"AI policy analysis: escalate\",\n                \"content\": format_esc_note,\n            })\n\n    phantom.act(\"add finding or investigation note\", parameters=parameters, name=\"add_esc_note\", assets=[\"builtin_mc_connector\"], callback=escalate_finding)\n\n    return\n\n",
+          "data": {
+            "advanced": {
+              "customName": "add esc note",
+              "customNameId": 0,
+              "description": "Note on the finding.",
+              "join": [],
+              "note": "Note on the finding."
+            },
+            "functionId": 10,
+            "functionName": "add_esc_note",
+            "action": "add finding or investigation note",
+            "actionType": "post",
+            "connector": "Enterprise Security",
+            "connectorConfigs": [
+              "builtin_mc_connector"
+            ],
+            "connectorId": "7e971d03-6ae7-4429-b4e1-cf461003e75b",
+            "connectorVersion": "v1",
+            "loop": {
+              "enabled": false,
+              "exitAfterUnit": "m",
+              "exitAfterValue": 10,
+              "exitConditionEnabled": false,
+              "exitLoopAfter": 2,
+              "pauseUnit": "m",
+              "pauseValue": 2
+            },
+            "parameters": {
+              "id": "finding:id",
+              "title": "AI policy analysis: escalate",
+              "content": "format_esc_note:formatted_data"
+            },
+            "requiredParameters": [
+              {
+                "data_type": "string",
+                "field": "id"
+              }
+            ],
+            "id": "10",
+            "type": "enterpriseSecurity"
+          },
+          "errors": {},
+          "id": "10",
+          "type": "enterpriseSecurity",
+          "warnings": {},
+          "x": 960,
+          "y": 1050
+        },
+        "11": {
+          "customCode": "def escalate_finding(action=None, success=None, container=None, results=None, handle=None, filtered_artifacts=None, filtered_results=None, custom_function=None, loop_state_json=None, **kwargs):\n    phantom.debug(\"escalate_finding() called\")\n\n    finding_data = phantom.collect2(container=container, datapath=[\"finding:id\"])\n\n    parameters = []\n\n    for finding_data_item in finding_data:\n        if finding_data_item[0] is not None:\n            parameters.append({\n                \"id\": finding_data_item[0],\n                \"urgency\": \"high\",\n            })\n\n    phantom.act(\"update finding or investigation\", parameters=parameters, name=\"escalate_finding\", assets=[\"builtin_mc_connector\"])\n\n    return\n\n",
+          "data": {
+            "advanced": {
+              "customName": "escalate finding",
+              "customNameId": 0,
+              "description": "Raise urgency to high.",
+              "join": [],
+              "note": "Raise urgency to high."
+            },
+            "functionId": 11,
+            "functionName": "escalate_finding",
+            "action": "update finding or investigation",
+            "actionType": "post",
+            "connector": "Enterprise Security",
+            "connectorConfigs": [
+              "builtin_mc_connector"
+            ],
+            "connectorId": "7e971d03-6ae7-4429-b4e1-cf461003e75b",
+            "connectorVersion": "v1",
+            "loop": {
+              "enabled": false,
+              "exitAfterUnit": "m",
+              "exitAfterValue": 10,
+              "exitConditionEnabled": false,
+              "exitLoopAfter": 2,
+              "pauseUnit": "m",
+              "pauseValue": 2
+            },
+            "parameters": {
+              "id": "finding:id",
+              "urgency": "high"
+            },
+            "requiredParameters": [
+              {
+                "data_type": "string",
+                "field": "id"
+              }
+            ],
+            "id": "11",
+            "type": "enterpriseSecurity"
+          },
+          "errors": {},
+          "id": "11",
+          "type": "enterpriseSecurity",
+          "warnings": {},
+          "x": 1340,
+          "y": 1200
+        },
+        "12": {
+          "customCode": "def on_finish(container, summary):\n    phantom.debug(\"on_finish() called\")\n\n    return\n",
+          "data": {
+            "advanced": {
+              "join": []
+            },
+            "functionName": "on_finish",
+            "id": "12",
+            "type": "end"
+          },
+          "errors": {},
+          "id": "12",
+          "type": "end",
+          "warnings": {},
+          "x": 200,
+          "y": 1350
+        }
+      },
+      "notes": "Run by the Mission Control automation rule for the Shadow AI detection. Needs the HTTP asset soclab_api (x-api-key; any vector-store option), the Splunk app asset splunk, the Enterprise Security asset and the agent shadowaipolicyanalyst.",
+      "origin": {
+        "playbook_name": "shadow_ai_policy_analysis_part3b"
+      }
+    },
+    "input_spec": null,
+    "output_spec": null,
+    "playbook_trigger": "artifact_created",
+    "playbook_type": "es",
+    "python_version": "3.13",
+    "schema": "5.0.20",
+    "version": "6.4.1.361"
+  },
+  "create_time": "2026-12-15T00:00:00.000000+00:00",
+  "draft_mode": false,
+  "labels": [
+    "es_soar_integration"
+  ],
+  "tags": [
+    "agentic-soc-lab",
+    "shadow-ai"
+  ]
+}

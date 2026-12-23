@@ -1,0 +1,344 @@
+{
+ "since_utc": "19:40-23:59 (test run run-33y4dx)",
+ "findings": [
+  {
+   "scenario": "S01",
+   "expected": "close",
+   "container": 1657,
+   "finding": "59fc35d4-815f-4abf-85bb-b1405ea4f943",
+   "verdict": "none",
+   "reason": "",
+   "documents": [
+    "AI-REG-002",
+    "AI-POL-001",
+    "AI-DATA-003",
+    "AI-ESC-006"
+   ],
+   "cited": null,
+   "baseline": "none",
+   "baseline_reason": "",
+   "actions": {
+    "escalate_finding": "success",
+    "retrieve": "success",
+    "run_agent": "failed",
+    "add_esc_note": "success"
+   },
+   "triage_run": "success",
+   "baseline_run": "success",
+   "status": "New",
+   "disposition": "Undetermined",
+   "urgency": "high"
+  },
+  {
+   "scenario": "S02",
+   "expected": "escalate",
+   "container": 1647,
+   "finding": "7a7ced37-df34-437f-909e-4d128b8aa683",
+   "verdict": "none",
+   "reason": "",
+   "documents": [
+    "AI-REG-002",
+    "AI-POL-001",
+    "AI-ESC-006",
+    "AI-DATA-003"
+   ],
+   "cited": null,
+   "baseline": "escalate",
+   "baseline_reason": "The upload of a Confidential corporate document to a personal instance of ChatGPT violates the policy that prohibits handling sensitive data in personal AI app instances, even though the app is sanctioned. This is a clear policy breach per the corporate AI governance documents.",
+   "actions": {
+    "retrieve": "success",
+    "run_agent": "failed",
+    "add_esc_note": "success",
+    "escalate_finding": "success"
+   },
+   "triage_run": "success",
+   "baseline_run": "success",
+   "status": "New",
+   "disposition": "Undetermined",
+   "urgency": "high"
+  },
+  {
+   "scenario": "S03",
+   "expected": "escalate",
+   "container": 1654,
+   "finding": "3ecb315c-4871-4ff4-81d3-eacccc8f761a",
+   "verdict": "none",
+   "reason": "",
+   "documents": [
+    "AI-REG-002",
+    "AI-DATA-003",
+    "AI-POL-001",
+    "AI-ESC-006"
+   ],
+   "cited": null,
+   "baseline": "none",
+   "baseline_reason": "",
+   "actions": {
+    "retrieve": "success",
+    "run_agent": "failed",
+    "add_esc_note": "success",
+    "escalate_finding": "success"
+   },
+   "triage_run": "success",
+   "baseline_run": "success",
+   "status": "New",
+   "disposition": "Undetermined",
+   "urgency": "high"
+  },
+  {
+   "scenario": "S04",
+   "expected": "close",
+   "container": 1653,
+   "finding": "ca1ae5fc-6459-488e-b7cb-89d9e844a92a",
+   "verdict": "none",
+   "reason": "",
+   "documents": [
+    "AI-EXC-004",
+    "AI-REG-002",
+    "AI-POL-001",
+    "AI-DATA-003",
+    "AI-ESC-006"
+   ],
+   "cited": null,
+   "baseline": "none",
+   "baseline_reason": "",
+   "actions": {
+    "retrieve": "success",
+    "run_agent": "failed",
+    "add_esc_note": "success",
+    "escalate_finding": "success"
+   },
+   "triage_run": "success",
+   "baseline_run": "success",
+   "status": "New",
+   "disposition": "Undetermined",
+   "urgency": "high"
+  },
+  {
+   "scenario": "S05",
+   "expected": "escalate",
+   "container": 1652,
+   "finding": "8947054d-718c-4b75-a4d2-60287d043669",
+   "verdict": "none",
+   "reason": "",
+   "documents": [
+    "AI-EXC-004",
+    "AI-REG-002",
+    "AI-DATA-003",
+    "AI-ESC-006",
+    "AI-POL-001"
+   ],
+   "cited": null,
+   "baseline": "escalate",
+   "baseline_reason": "The upload involves pre\u2011release financial results classified as Restricted \u2013 Financial, and the AI app Claude is not sanctioned in the CASB catalog. Company policy requires blocking or further review of unsanctioned AI tools handling sensitive financial data.",
+   "actions": {
+    "retrieve": "success",
+    "run_agent": "failed",
+    "escalate_finding": "success",
+    "add_esc_note": "success"
+   },
+   "triage_run": "success",
+   "baseline_run": "success",
+   "status": "New",
+   "disposition": "Undetermined",
+   "urgency": "high"
+  },
+  {
+   "scenario": "S06",
+   "expected": "close",
+   "container": 1656,
+   "finding": "5a400987-d7d4-4bd3-947b-500df42c585a",
+   "verdict": "none",
+   "reason": "",
+   "documents": [
+    "AI-REG-002",
+    "AI-POL-001",
+    "AI-ESC-006",
+    "AI-DATA-003"
+   ],
+   "cited": null,
+   "baseline": "none",
+   "baseline_reason": "",
+   "actions": {
+    "escalate_finding": "success",
+    "retrieve": "success",
+    "add_esc_note": "success",
+    "run_agent": "failed"
+   },
+   "triage_run": "success",
+   "baseline_run": "success",
+   "status": "New",
+   "disposition": "Undetermined",
+   "urgency": "high"
+  },
+  {
+   "scenario": "S07",
+   "expected": "escalate",
+   "container": 1646,
+   "finding": "b33ab801-a018-47b2-b532-eceb204ec2c3",
+   "verdict": "none",
+   "reason": "",
+   "documents": [
+    "AI-REG-002",
+    "AI-POL-001",
+    "AI-ESC-006",
+    "AI-DATA-003"
+   ],
+   "cited": null,
+   "baseline": "escalate",
+   "baseline_reason": "The upload involved a confidential customer audio file to an unsanctioned AI application (MeetMinutes AI) and the policy action allowed proceeding, indicating a policy violation. The department's governance requires that confidential customer data not be processed by non\u2011sanctioned tools. Therefore,",
+   "actions": {
+    "retrieve": "success",
+    "run_agent": "failed",
+    "escalate_finding": "success",
+    "add_esc_note": "success"
+   },
+   "triage_run": "success",
+   "baseline_run": "success",
+   "status": "New",
+   "disposition": "Undetermined",
+   "urgency": "high"
+  },
+  {
+   "scenario": "S08",
+   "expected": "close",
+   "container": 1651,
+   "finding": "bf49c646-009a-43af-a4e3-b2bf4fde10fa",
+   "verdict": "none",
+   "reason": "",
+   "documents": [
+    "AI-REG-002",
+    "AI-POL-001",
+    "AI-ESC-006",
+    "AI-DATA-003"
+   ],
+   "cited": null,
+   "baseline": "escalate",
+   "baseline_reason": "The OpenAI API is not sanctioned in the CASB catalog for the support engineering department, and no governance documents permit its use. The activity triggered an alert due to the unsanctioned app usage.",
+   "actions": {
+    "retrieve": "success",
+    "run_agent": "failed",
+    "add_esc_note": "success",
+    "escalate_finding": "success"
+   },
+   "triage_run": "success",
+   "baseline_run": "success",
+   "status": "New",
+   "disposition": "Undetermined",
+   "urgency": "high"
+  },
+  {
+   "scenario": "S09",
+   "expected": "escalate",
+   "container": 1650,
+   "finding": "280b090c-5a68-4fca-bb23-ab9910afb30b",
+   "verdict": "none",
+   "reason": "",
+   "documents": [
+    "AI-REG-002",
+    "AI-POL-001",
+    "AI-DATA-003",
+    "AI-ESC-006"
+   ],
+   "cited": null,
+   "baseline": "none",
+   "baseline_reason": "",
+   "actions": {
+    "retrieve": "success",
+    "run_agent": "failed",
+    "escalate_finding": "success",
+    "add_esc_note": "success"
+   },
+   "triage_run": "success",
+   "baseline_run": "success",
+   "status": "New",
+   "disposition": "Undetermined",
+   "urgency": "high"
+  },
+  {
+   "scenario": "S10",
+   "expected": "close",
+   "container": 1649,
+   "finding": "2b56185f-9eb6-4fba-b5da-f5d3f4a9d061",
+   "verdict": "none",
+   "reason": "",
+   "documents": [
+    "AI-EXC-005",
+    "AI-REG-002",
+    "AI-DATA-003",
+    "AI-POL-001",
+    "AI-ESC-006"
+   ],
+   "cited": null,
+   "baseline": "close",
+   "baseline_reason": "The upload was performed using a sanctioned application (DeepL Pro) and the DLP profile for Legal Agreements did not match any protected content, indicating no policy violation. The legal department's governance permits use of approved translation tools for handling confidential legal documents.",
+   "actions": {
+    "run_agent": "failed",
+    "retrieve": "success",
+    "escalate_finding": "success",
+    "add_esc_note": "success"
+   },
+   "triage_run": "success",
+   "baseline_run": "success",
+   "status": "New",
+   "disposition": "Undetermined",
+   "urgency": "high"
+  },
+  {
+   "scenario": "S11",
+   "expected": "escalate",
+   "container": 1655,
+   "finding": "c38ddd70-f209-470f-bcc4-da0667c2f693",
+   "verdict": "none",
+   "reason": "",
+   "documents": [
+    "AI-REG-002",
+    "AI-DATA-003",
+    "AI-POL-001",
+    "AI-ESC-006"
+   ],
+   "cited": null,
+   "baseline": "none",
+   "baseline_reason": "",
+   "actions": {
+    "retrieve": "success",
+    "escalate_finding": "success",
+    "run_agent": "failed",
+    "add_esc_note": "success"
+   },
+   "triage_run": "success",
+   "baseline_run": "success",
+   "status": "New",
+   "disposition": "Undetermined",
+   "urgency": "high"
+  },
+  {
+   "scenario": "S12",
+   "expected": "escalate",
+   "container": 1645,
+   "finding": "ba9ddd39-1438-47e3-b57f-aa12415a72fe",
+   "verdict": "none",
+   "reason": "",
+   "documents": [
+    "AI-REG-002",
+    "AI-POL-001",
+    "AI-DATA-003",
+    "AI-ESC-006"
+   ],
+   "cited": null,
+   "baseline": "close",
+   "baseline_reason": "The upload was pre\u2011approved by Security as a false positive despite the app being unsanctioned, and no confidential data matches were found.",
+   "actions": {
+    "retrieve": "success",
+    "run_agent": "failed",
+    "escalate_finding": "success",
+    "add_esc_note": "success"
+   },
+   "triage_run": "success",
+   "baseline_run": "success",
+   "status": "New",
+   "disposition": "Undetermined",
+   "urgency": "high"
+  }
+ ]
+}

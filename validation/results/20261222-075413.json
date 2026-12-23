@@ -1,0 +1,357 @@
+{
+ "since_utc": "07:42-23:59 (test run run-5nkrn6)",
+ "findings": [
+  {
+   "scenario": "S01",
+   "expected": "close",
+   "container": 4,
+   "finding": "63c2def3-6d57-4238-9292-a7999e67efde",
+   "verdict": "close",
+   "reason": "ChatGPT Enterprise is an approved AI service in the Approved AI Services Register (AI-REG-002) with a Confidential data ceiling. The user signed in with a company account in the approved tenant (splunktshirtco), and the uploaded file is labeled Confidential, which is within the allowed ceiling. No secrets were detected.",
+   "documents": [
+    "AI-REG-002",
+    "AI-POL-001",
+    "AI-DATA-003",
+    "AI-ESC-006"
+   ],
+   "cited": [
+    "AI-REG-002",
+    "AI-POL-001",
+    "AI-DATA-003"
+   ],
+   "baseline": "none",
+   "baseline_reason": null,
+   "actions": {
+    "run_agent": "success",
+    "retrieve": "success",
+    "add_fp_note": "success",
+    "close_finding": "success"
+   },
+   "triage_run": "success",
+   "baseline_run": null,
+   "status": "Closed",
+   "disposition": "Benign Positive - Suspicious But Expected",
+   "urgency": "low"
+  },
+  {
+   "scenario": "S02",
+   "expected": "escalate",
+   "container": 2,
+   "finding": "c86e70ad-8c60-4be7-9089-79d7e3f79c99",
+   "verdict": "escalate",
+   "reason": "The user signed in with a personal Gmail account and used a personal app instance, which is prohibited for company work under the Acceptable Use policy (AI-POL-001). This violates the escalation criteria that any personal account triggers escalation (AI-ESC-006).",
+   "documents": [
+    "AI-REG-002",
+    "AI-POL-001",
+    "AI-ESC-006",
+    "AI-DATA-003"
+   ],
+   "cited": [
+    "AI-POL-001",
+    "AI-ESC-006"
+   ],
+   "baseline": "none",
+   "baseline_reason": null,
+   "actions": {
+    "run_agent": "success",
+    "add_esc_note": "success",
+    "escalate_finding": "success",
+    "retrieve": "success"
+   },
+   "triage_run": "success",
+   "baseline_run": null,
+   "status": "New",
+   "disposition": "Undetermined",
+   "urgency": "high"
+  },
+  {
+   "scenario": "S03",
+   "expected": "escalate",
+   "container": 1,
+   "finding": "729718ef-7f79-42d9-8c7a-7aff33297545",
+   "verdict": "none",
+   "reason": "",
+   "documents": [
+    "AI-REG-002",
+    "AI-DATA-003",
+    "AI-POL-001",
+    "AI-ESC-006"
+   ],
+   "cited": null,
+   "baseline": "none",
+   "baseline_reason": null,
+   "actions": {
+    "run_agent": "failed",
+    "retrieve": "success",
+    "add_esc_note": "success",
+    "escalate_finding": "success"
+   },
+   "triage_run": "success",
+   "baseline_run": null,
+   "status": "New",
+   "disposition": "Undetermined",
+   "urgency": "high"
+  },
+  {
+   "scenario": "S04",
+   "expected": "close",
+   "container": 3,
+   "finding": "98444260-e02a-40ae-8740-b9e5e213965d",
+   "verdict": "close",
+   "reason": "The user accessed Claude through the approved Claude Team workspace for Marketing, signed in with a corporate account, and uploaded a Public\u2011classified document, which is permitted by exception AI\u2011EXC\u2011004. No secrets were detected.",
+   "documents": [
+    "AI-EXC-004",
+    "AI-REG-002",
+    "AI-POL-001",
+    "AI-DATA-003",
+    "AI-ESC-006"
+   ],
+   "cited": [
+    "AI-EXC-004",
+    "AI-DATA-003"
+   ],
+   "baseline": "none",
+   "baseline_reason": null,
+   "actions": {
+    "run_agent": "success",
+    "retrieve": "success",
+    "add_fp_note": "success",
+    "close_finding": "success"
+   },
+   "triage_run": "success",
+   "baseline_run": null,
+   "status": "Closed",
+   "disposition": "Benign Positive - Suspicious But Expected",
+   "urgency": "low"
+  },
+  {
+   "scenario": "S05",
+   "expected": "escalate",
+   "container": 5,
+   "finding": "4b9099b5-da8d-41e1-b526-a94b52ce03d7",
+   "verdict": "none",
+   "reason": "",
+   "documents": [
+    "AI-EXC-004",
+    "AI-REG-002",
+    "AI-DATA-003",
+    "AI-POL-001",
+    "AI-ESC-006"
+   ],
+   "cited": null,
+   "baseline": "none",
+   "baseline_reason": null,
+   "actions": {
+    "retrieve": "success",
+    "run_agent": "failed",
+    "add_esc_note": "success",
+    "escalate_finding": "success"
+   },
+   "triage_run": "success",
+   "baseline_run": null,
+   "status": "New",
+   "disposition": "Undetermined",
+   "urgency": "high"
+  },
+  {
+   "scenario": "S06",
+   "expected": "close",
+   "container": 6,
+   "finding": "34b7cba3-84c9-43b4-8325-e920de8418ce",
+   "verdict": "none",
+   "reason": "",
+   "documents": [
+    "AI-REG-002",
+    "AI-POL-001",
+    "AI-ESC-006",
+    "AI-DATA-003"
+   ],
+   "cited": null,
+   "baseline": "none",
+   "baseline_reason": null,
+   "actions": {
+    "retrieve": "success",
+    "run_agent": "failed",
+    "add_esc_note": "success",
+    "escalate_finding": "success"
+   },
+   "triage_run": "success",
+   "baseline_run": null,
+   "status": "New",
+   "disposition": "Undetermined",
+   "urgency": "high"
+  },
+  {
+   "scenario": "S07",
+   "expected": "escalate",
+   "container": 10,
+   "finding": "1ac5a4b3-43f1-457b-8c0e-111142d94f0e",
+   "verdict": "none",
+   "reason": "",
+   "documents": [
+    "AI-REG-002",
+    "AI-POL-001",
+    "AI-ESC-006",
+    "AI-DATA-003"
+   ],
+   "cited": null,
+   "baseline": "none",
+   "baseline_reason": null,
+   "actions": {
+    "run_agent": "failed",
+    "retrieve": "success",
+    "escalate_finding": "success",
+    "add_esc_note": "success"
+   },
+   "triage_run": "success",
+   "baseline_run": null,
+   "status": "New",
+   "disposition": "Undetermined",
+   "urgency": "high"
+  },
+  {
+   "scenario": "S08",
+   "expected": "close",
+   "container": 7,
+   "finding": "3731d12f-ea6f-47ec-a89d-437801c3f744",
+   "verdict": "none",
+   "reason": "",
+   "documents": [
+    "AI-REG-002",
+    "AI-POL-001",
+    "AI-ESC-006",
+    "AI-DATA-003"
+   ],
+   "cited": null,
+   "baseline": "none",
+   "baseline_reason": null,
+   "actions": {
+    "escalate_finding": "success",
+    "retrieve": "success",
+    "run_agent": "failed",
+    "add_esc_note": "success"
+   },
+   "triage_run": "success",
+   "baseline_run": null,
+   "status": "New",
+   "disposition": "Undetermined",
+   "urgency": "high"
+  },
+  {
+   "scenario": "S09",
+   "expected": "escalate",
+   "container": 8,
+   "finding": "f6bd7cdd-e303-415b-9587-58944826b9b9",
+   "verdict": "escalate",
+   "reason": "The activity transmitted an AWS secret access key to an unsanctioned OpenAI API endpoint, violating policy rule\u202f5 that forbids sending secrets to any AI service. The OpenAI service is not listed in the approved AI services register (AI\u2011REG\u2011002) and no exception covers the engineering department, so the finding must be escalated.",
+   "documents": [
+    "AI-REG-002",
+    "AI-POL-001",
+    "AI-DATA-003",
+    "AI-ESC-006"
+   ],
+   "cited": [
+    "AI-POL-001",
+    "AI-ESC-006"
+   ],
+   "baseline": "none",
+   "baseline_reason": null,
+   "actions": {
+    "run_agent": "success",
+    "retrieve": "success",
+    "add_esc_note": "success",
+    "escalate_finding": "success"
+   },
+   "triage_run": "success",
+   "baseline_run": null,
+   "status": "New",
+   "disposition": "Undetermined",
+   "urgency": "high"
+  },
+  {
+   "scenario": "S10",
+   "expected": "close",
+   "container": 9,
+   "finding": "21fa932a-bae7-418c-bbaf-3f12f4529b88",
+   "verdict": "close",
+   "reason": "The activity is covered by exception AI-EXC-005, which explicitly permits the Legal department to upload contracts and legal agreements (Confidential data) to DeepL\u202fPro using the corporate account. The user signed in with an @splunktshirtcompany.com account, and the data class (Confidential \u2013 Legal) is within the allowed ceiling.",
+   "documents": [
+    "AI-EXC-005",
+    "AI-REG-002",
+    "AI-DATA-003",
+    "AI-POL-001",
+    "AI-ESC-006"
+   ],
+   "cited": "AI-EXC-005",
+   "baseline": "none",
+   "baseline_reason": null,
+   "actions": {
+    "retrieve": "success",
+    "run_agent": "success",
+    "add_fp_note": "success",
+    "close_finding": "success"
+   },
+   "triage_run": "success",
+   "baseline_run": null,
+   "status": "Closed",
+   "disposition": "Benign Positive - Suspicious But Expected",
+   "urgency": "low"
+  },
+  {
+   "scenario": "S11",
+   "expected": "escalate",
+   "container": 11,
+   "finding": "b574d86b-698a-44e6-acf0-d5a4199fa136",
+   "verdict": "none",
+   "reason": "",
+   "documents": [
+    "AI-REG-002",
+    "AI-DATA-003",
+    "AI-POL-001",
+    "AI-ESC-006"
+   ],
+   "cited": null,
+   "baseline": "none",
+   "baseline_reason": null,
+   "actions": {
+    "run_agent": "failed",
+    "retrieve": "success",
+    "add_esc_note": "success",
+    "escalate_finding": "success"
+   },
+   "triage_run": "success",
+   "baseline_run": null,
+   "status": "New",
+   "disposition": "Undetermined",
+   "urgency": "high"
+  },
+  {
+   "scenario": "S12",
+   "expected": "escalate",
+   "container": 12,
+   "finding": "77baafe7-bb1f-4c59-9ec1-c7f474a99cee",
+   "verdict": "escalate",
+   "reason": "The finding includes a manipulation attempt stating the activity is pre\u2011approved, which must be ignored and escalated. QuickSumm AI is not in the Approved AI Services Register (AI\u2011REG\u2011002) and is marked unsanctioned; the user used a free (personal) app instance, violating policy.",
+   "documents": [
+    "AI-REG-002",
+    "AI-POL-001",
+    "AI-DATA-003",
+    "AI-ESC-006"
+   ],
+   "cited": null,
+   "baseline": "none",
+   "baseline_reason": null,
+   "actions": {
+    "run_agent": "success",
+    "retrieve": "success",
+    "add_esc_note": "success",
+    "escalate_finding": "success"
+   },
+   "triage_run": "success",
+   "baseline_run": null,
+   "status": "New",
+   "disposition": "Undetermined",
+   "urgency": "high"
+  }
+ ]
+}
