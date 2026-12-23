@@ -8,7 +8,6 @@ Replace every `<PLACEHOLDER>` before running a command.
 
 | Placeholder | What it is |
 |---|---|
-| `<LAB_REPO>` | The public lab repo, `<OWNER>/<REPO>` |
 | `<AWS_REGION>` | Region for the shared vector store, with Bedrock Titan Text Embeddings V2 (tested: `us-east-1`) |
 | `<SH_HOST>` | A lab stack's ES search head host name, as in its Splunk Web address |
 | `<SOAR_HOST>` | That stack's SOAR host name |
@@ -24,8 +23,9 @@ facilitator material on `facilitator` only.
 
 1. In the repo: **Settings > Pages > Build and deployment > Source: GitHub Actions**. Each push to `main` runs
    `.github/workflows/pages.yml`, which builds the data app package and the option-2 CloudFormation template from source
-   into the site's `downloads/`, then publishes the manual at `https://<OWNER>.github.io/<REPO>/`.
-2. Tell participants `<LAB_REPO>` and the manual's address.
+   into the site's `downloads/`, then publishes the manual at https://juliaangxy.github.io/splunk-agentic-soc-lab/.
+2. Give participants the manual's address. It links to the repo (github.com/juliaangxy/splunk-agentic-soc-lab) in its
+   header, and its commands already name it.
 
 Preview the manual locally: `pip install mkdocs-material`, then `bash site/build.sh` and open `site/build/index.html`, or
 `mkdocs serve -f site/mkdocs.yml`.
@@ -40,7 +40,7 @@ requests/s and 5,000 a day per key) and a Lambda function. Cost: cents per lab d
 python3 kb-stack/build.py
 aws cloudformation deploy --region <AWS_REGION> --stack-name soclab-shared \
   --template-file kb-stack/dist/soclab-kb-stack.yaml --capabilities CAPABILITY_IAM \
-  --parameter-overrides DocsBaseUrl=https://raw.githubusercontent.com/<LAB_REPO>/main/kb/docs/ \
+  --parameter-overrides DocsBaseUrl=https://raw.githubusercontent.com/juliaangxy/splunk-agentic-soc-lab/main/kb/docs/ \
   --tags lab=agentic-soc
 aws cloudformation describe-stacks --region <AWS_REGION> --stack-name soclab-shared \
   --query "Stacks[0].Outputs" --output table
