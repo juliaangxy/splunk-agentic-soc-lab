@@ -153,11 +153,13 @@ Return your answer in the structured output fields: verdict (CLOSE_FALSE_POSITIV
 
 6. **Output > Structured output fields:** select **+** three times and add:
 
-| Field name | Kind | Settings |
-|---|---|---|
-| `verdict` | Multiple choice | Values `CLOSE_FALSE_POSITIVE` and `ESCALATE`; required |
-| `reason` | Text | Required. Description: `One to three sentences explaining the verdict, citing document IDs` |
-| `cited_documents` | Text | Required; a list of values if offered. Description: `IDs of the governance documents the verdict relies on` |
+| Field name | Kind | Required field | Output options | Description | Example value |
+|---|---|---|---|---|---|
+| `verdict` | Multiple choice | Ticked | `CLOSE_FALSE_POSITIVE`, then select **+ Output option** and add `ESCALATE` | leave empty | leave empty |
+| `reason` | Text | Ticked | not used | `One to three sentences explaining the verdict, citing document IDs` | leave empty |
+| `cited_documents` | Text | Ticked | not used | `IDs of the governance documents the verdict relies on` | leave empty |
+
+Select **Add** in each dialog. For `cited_documents`, if the dialog offers a list of values, tick it.
 
 Structured output gives automation a `verdict` field to branch on, instead of free text to parse.
 
