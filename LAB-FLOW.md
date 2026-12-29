@@ -15,7 +15,7 @@ CASB event (every minute) ─► ES detection (every 5 min) ─► finding in Mi
 SOAR playbook shadow_ai_triage (ES playbook type)
   search_body ─► retrieve ─────────────────────► agent_query ─► run_agent ─────────────► decision ─┬─► note + close (Benign Positive)
   (Format)       HTTP post data /search           (Format)       Splunk run query                    └─► note + urgency high
-                 x-api-key                                       aiagent shadowaitriage
+                 x-api-key                                       aiagent shadowaipolicyanalyst
                  │                                               (structured output:
                  ▼                                                verdict, reason, cited_documents)
         API Gateway ─► Lambda ─► vector store (Bedrock KB): governance documents for the department
@@ -31,7 +31,7 @@ Part 2 builds the playbook without the two retrieval blocks; Part 3 adds them to
 | 0.2 Detection | Runs every 2 minutes; fires on sensitive data, an unsanctioned app, a personal instance or a secret; suppressed 1 hour per test run, user, device, app, instance and object | Security content > Content management | Enabled, next run within 2 minutes |
 | 0.3 Findings | One finding per firing event, with a `trigger_reason` | Mission Control | 12 of the 14 kinds create a finding within 10 to 20 minutes; the 2 everyday ones (approved tenant, Internal data) never do |
 | 1.1 to 1.3 AI Toolkit, Cloud Connect, model | AI Toolkit 6.3+ (PSC 4.3+), paired and activated in Cloud Connect, LLM connection `gptoss120b` | Apps > Manage Apps; Cloud Connect; AI Toolkit > Connections | AI Toolkit shows as activated in Cloud Connect; the connection tests OK |
-| 1.4 Agent | `shadowaitriage` with the system prompt and 3 structured output fields | AI Toolkit > Agents | Status goes Creating, then Available (a few minutes) |
+| 1.4 Agent | `shadowaipolicyanalyst` with the system prompt and 3 structured output fields | AI Toolkit > Agents | Status goes Creating, then Available (a few minutes) |
 | 1.5 Try the agent (no documents) | `aiagent` on one finding with "Governance documents: none provided" | Search | `verdict` = ESCALATE: with no documents the agent does not guess (rule 6) |
 | 2.1 to 2.3 Playbook | Format `agent_query`, run query `run_agent`, decision on `verdict`, note + update on each branch | SOAR > Playbooks | Saves without validation errors |
 | 2.4 Automation rule | Finding created, Shadow AI detection, playbook `shadow_ai_triage` | ES > Configure > All configurations > Splunk SOAR > Automation rules | Rule on |

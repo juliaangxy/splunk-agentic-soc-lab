@@ -56,24 +56,12 @@ token-signing certificate Cloud Connect needs, if the stack has none, and a page
 ## 2. Check your stack
 
 In ES, open **Apps > Agentic SOC Lab - Generative AI activity**. The **Check your stack** table at the top checks
-everything the lab needs, every minute, and says what to do about anything that isn't ready:
+everything the lab needs, every minute. For each row it shows a status (**OK**, **FIX**, **NEXT** or **CHECK**, explained
+above the table) and, in the **fix** column, exactly what to do about anything that isn't ready. Do what the fix column
+says; it is the instruction to follow, so this guide doesn't repeat it.
 
-| Status | Meaning |
-|---|---|
-| **OK** | Ready |
-| **FIX** | Do what the *fix* column says before you go on |
-| **NEXT** | You create it later in the lab (the LLM connection and the agent, in Part I); fine for now |
-| **CHECK** | Can't be seen from ES (the SOAR asset's account); your facilitator checks it |
-
-| Row | If it says FIX |
-|---|---|
-| Lab events arriving | Restart Splunk if it asked you to after installing the app |
-| admin role inherits ess_admin and mc_admin | **Settings > Roles > admin > Inheritance**: add the missing role, **Save**. You can do this yourself |
-| AI Toolkit 6.3+, Python for Scientific Computing 4.3+ | Tell your facilitator (they come with the stack) |
-| Cloud Connect paired | Open the **Splunk Cloud Connect** app and pair it: a tenant name and your splunk.com email, then the one-time code Splunk emails you (it expires in about 15 minutes) |
-| Cloud Connect token-signing certificate | Select **Set up the certificate now** above the table (the app also does it by itself within a minute) |
-| AI Toolkit activated in Cloud Connect | In the **Splunk Cloud Connect** app, find **AI Toolkit** and select **Activate** |
-| ES paired with SOAR | Tell your facilitator |
+Straight after installing the app, **NEXT** on the LLM connection and agent rows and **CHECK** on the SOAR row are normal:
+you create the connection and the agent in Part I, and your facilitator checks the SOAR row.
 
 When every row is **OK** or **NEXT**, you're ready. The same check runs from **Search**: `| soclabcheck`.
 

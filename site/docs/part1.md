@@ -30,19 +30,31 @@ created it), use it as it is.
 
 ## 3. Create the agent in Agent Launchpad
 
-1. In the **AI Toolkit**, go to **Agents** and create a new agent named:
+1. In the **AI Toolkit**, go to **Agents** and select **Create agent**. The dialog asks for these first. **Agent name**
+   (exactly this, in lower case):
 
     ```text
     shadowaipolicyanalyst
     ```
 
-2. **Description:**
+2. **Agent description:**
 
     ```text
     Reviews a generative AI activity finding and returns a structured verdict (CLOSE_FALSE_POSITIVE or ESCALATE) with the reason; when the AI governance documents are included it decides only from them and cites them.
     ```
 
-3. **Instructions > System prompt:** select the pencil icon and paste:
+3. In the same dialog, set the model (the dialog's own defaults for temperature and max tokens are different, so change them):
+
+    | Field | Value |
+    |---|---|
+    | LLM connection | `gptoss120b` (OpenAI GPT-OSS 120B) |
+    | LLM temperature | `0` |
+    | Max tokens | `2000` |
+    | Reasoning effort | `None` |
+
+    Select **Create agent**.
+
+4. **Instructions > System prompt:** select the pencil icon and paste:
 
     ```text
     You are a SOC analyst assistant. You review one generative AI activity finding and give a verdict: approved use (close as a false positive) or not (escalate), with a short reason.
@@ -62,7 +74,7 @@ created it), use it as it is.
     Return your answer in the structured output fields: verdict (CLOSE_FALSE_POSITIVE or ESCALATE), reason (one to three sentences, citing document IDs when documents were included) and cited_documents (the IDs of the documents the verdict relies on).
     ```
 
-4. **Output > Structured output fields:** select **+** three times and add:
+5. **Output > Structured output fields:** select **+** three times and add:
 
     | Field name | Kind | Settings |
     |---|---|---|
@@ -72,11 +84,10 @@ created it), use it as it is.
 
     Structured output gives automation a `verdict` field to branch on, instead of free text to parse.
 
-5. **Resources > LLM connection:** `gptoss120b`, temperature `0`, max tokens `2000`, reasoning `None`. No MCP
-   connections, skills or knowledge bases.
-6. **Agent timeout:** `180` seconds.
-7. **Save.** The status shows **Creating** for a few minutes, then **Available**.
-8. **Permissions:** in the agent list, open the agent's **Edit permissions** and set:
+6. **Resources:** no MCP connections, skills or knowledge bases.
+7. **Agent timeout:** `180` seconds.
+8. **Save.** The status shows **Creating** for a few minutes, then **Available**.
+9. **Permissions:** in the agent list, open the agent's **Edit permissions** and set:
 
     | Setting | Value |
     |---|---|

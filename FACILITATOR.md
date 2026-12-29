@@ -54,6 +54,12 @@ requests/s and 5,000 a day per key) and a Lambda function. Cost: cents per lab d
 Embeddings V2 model and S3 Vectors; check that a different region offers all three before choosing it. Use the same
 region for the clean-up in section 7.
 
+This region is only for the shared vector store. It is independent of where participants' Splunk stacks run: the
+participants' stacks, and so their Cloud Connect tenants, can be in a different region from the vector store. They reach
+it over HTTPS through the API Gateway URL, so it works from anywhere (a call from another continent adds a fraction of a
+second). The lab was tested with participants' stacks and Cloud Connect in `ap-southeast-1`. Wherever the stacks are,
+the Cloud Connect tenant's own region decides which hosted models are offered (see Troubleshooting in `LAB-MANUAL.md`).
+
 ```bash
 python3 kb-stack/build.py
 aws cloudformation deploy --region <AWS_REGION> --stack-name soclab-shared \
