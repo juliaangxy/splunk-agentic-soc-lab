@@ -8,3 +8,6 @@ __pycache__/
 .DS_Store
 *.env
 !*.env.example
+
+# local preview of the lab guide (FACILITATOR.md)
+.venv-docs/
