@@ -131,7 +131,7 @@ always run and edit it. Read for `admin` is for `soar_admin`, the account SOAR's
 has the `admin` role). Without it, the agent works from your searches but the SOAR playbook in Part II can't run
 it.
 
-5. Open the agent's **⋮** menu again and select **Edit agent**. **Instructions > System prompt:** select the pencil icon and paste:
+5. Open the agent's **⋮** menu again and select **Edit agent**. Under **Instructions > System prompt** (it says "You are a helpful assistant."), select the pencil icon and replace it with:
 
 ```text
 You are a SOC analyst assistant. You review one generative AI activity finding and give a verdict: approved use (close as a false positive) or not (escalate), with a short reason.
@@ -161,8 +161,10 @@ Return your answer in the structured output fields: verdict (CLOSE_FALSE_POSITIV
 
 Structured output gives automation a `verdict` field to branch on, instead of free text to parse.
 
-7. **Resources:** no MCP connections, skills or knowledge bases.
-8. **Agent timeout:** `180` seconds.
+7. **Resources:** the LLM connection is already set from step 3. Leave **Skills**, **MCP connections** and **Knowledge
+   base connections** empty.
+8. **Advanced settings > Invocation configuration > Agent timeout duration:** select the pencil icon and set `180`
+   (the default is 450). Leave **Max invocation per command** at 10.
 9. **Save.** The status shows **Creating** for a few minutes, then **Available**.
 10. **Wait for Available before you go on.** In **AI Toolkit > Agents**, the **Status** column must no longer say
    **Creating**; it changes to **Available** after a few minutes (select the browser's refresh if it doesn't).
