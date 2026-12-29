@@ -90,13 +90,66 @@ created it), use it as it is.
 
 6. **Output > Structured output fields:** select **+** three times and add:
 
-    | Field name | Kind | Required field | Output options | Description | Example value |
-    |---|---|---|---|---|---|
-    | `verdict` | Multiple choice | Ticked | `CLOSE_FALSE_POSITIVE`, then select **+ Output option** and add `ESCALATE` | leave empty | leave empty |
-    | `reason` | Text | Ticked | not used | `One to three sentences explaining the verdict, citing document IDs` | leave empty |
-    | `cited_documents` | Text | Ticked | not used | `IDs of the governance documents the verdict relies on` | leave empty |
+    - **Field 1: multiple choice.** Select **Multiple choice**, then:
 
-    Select **Add** in each dialog. For `cited_documents`, if the dialog offers a list of values, tick it.
+        - Name:
+
+            ```text
+            verdict
+            ```
+
+        - Tick **Required field**.
+
+        - Output options (add the second with **+ Output option**):
+
+            ```text
+            CLOSE_FALSE_POSITIVE
+            ```
+
+            ```text
+            ESCALATE
+            ```
+
+        - Leave Description and Example value empty.
+        - Select **Add**.
+
+    - **Field 2: text.** Select **Text**, then:
+
+        - Name:
+
+            ```text
+            reason
+            ```
+
+        - Tick **Required field**.
+
+        - Description:
+
+            ```text
+            One to three sentences explaining the verdict, citing document IDs
+            ```
+
+        - Leave Example value empty.
+        - Select **Add**.
+
+    - **Field 3: text.** Select **Text**, then:
+
+        - Name:
+
+            ```text
+            cited_documents
+            ```
+
+        - Tick **Required field** (and, if the dialog offers a list of values, tick that).
+
+        - Description:
+
+            ```text
+            IDs of the governance documents the verdict relies on
+            ```
+
+        - Leave Example value empty.
+        - Select **Add**.
 
     Structured output gives automation a `verdict` field to branch on, instead of free text to parse.
 
@@ -119,12 +172,12 @@ created it), use it as it is.
 In ES, open **Search**. The `aiagent` command runs the agent once per result row and fills `{field}` placeholders in the
 prompt from that row's fields (these braces are SPL's, leave them as they are).
 
-**The findings of the last 10 minutes** (`head 3` keeps it to three agent calls; send a test batch first if it returns
-nothing):
+**The latest finding of the last hour** (`head 1` keeps it to one agent call, about 30 seconds, and the table stays
+empty until the agent has answered; if it returns nothing at all, send a test batch and wait about 8 minutes):
 
 ```spl
-index=notable search_name="Shadow AI - Generative AI Use With Sensitive Data, Unsanctioned App or Personal Account - Rule" earliest=-10m
-| head 3
+index=notable search_name="Shadow AI*" earliest=-60m
+| head 1
 | aiagent agent_name="shadowaipolicyanalyst" prompt="Finding: {rule_description} Department: {department}"
 | spath input=result_1
 | table _time user app trigger_reason verdict reason

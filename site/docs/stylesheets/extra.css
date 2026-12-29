@@ -125,3 +125,7 @@
 /* the lab repo link in the footer */
 html .md-footer-meta.md-typeset .md-copyright__highlight a { color: #FF9CCB; }
 html .md-footer-meta.md-typeset .md-copyright__highlight a:hover { color: #fff; }
+/* nested bullets: a different marker at each level (disc, circle, square) */
+.md-typeset ul { list-style-type: disc; }
+.md-typeset ul ul { list-style-type: circle; }
+.md-typeset ul ul ul { list-style-type: square; }
