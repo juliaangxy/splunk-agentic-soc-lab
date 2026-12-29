@@ -101,6 +101,11 @@ created it), use it as it is.
 7. **Resources:** no MCP connections, skills or knowledge bases.
 8. **Agent timeout:** `180` seconds.
 9. **Save.** The status shows **Creating** for a few minutes, then **Available**.
+10. **Wait for Available before you go on.** In **AI Toolkit > Agents**, the **Status** column must no longer say
+    **Creating**; it changes to **Available** after a few minutes (select the browser's refresh if it doesn't).
+    The **Agent shadowaipolicyanalyst** row in **Check your stack** turns **OK** at the same time. If it is still
+    **Creating** after 10 minutes, delete the agent and create it again. The next section runs the agent, and it
+    can't run until it is **Available**.
 
 ## 4. Ask the agent about findings
 
