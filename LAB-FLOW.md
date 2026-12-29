@@ -28,7 +28,7 @@ Part 2 builds the playbook without the two retrieval blocks; Part 3 adds them to
 | Step | What happens | Where to look | Expected result |
 |---|---|---|---|
 | 0.1 Install the data app | `soc_lab_genai` writes one CASB-style event a minute into `index=soc_lab` (14 kinds in rotation) | Search: `index=soc_lab sourcetype=soclab:sse:genai` | A new event every minute; all 14 kinds within 14 minutes |
-| 0.2 Detection | Runs every 5 minutes; fires on sensitive data, an unsanctioned app, a personal instance or a secret; suppressed 1 hour per user, device, app, instance and file | Security content > Content management | Enabled, next run within 5 minutes |
+| 0.2 Detection | Runs every 2 minutes; fires on sensitive data, an unsanctioned app, a personal instance or a secret; suppressed 1 hour per test run, user, device, app, instance and object | Security content > Content management | Enabled, next run within 2 minutes |
 | 0.3 Findings | One finding per firing event, with a `trigger_reason` | Mission Control | 12 of the 14 kinds create a finding within 10 to 20 minutes; the 2 everyday ones (approved tenant, Internal data) never do |
 | 1.1 to 1.3 AI Toolkit, Cloud Connect, model | AI Toolkit 6.3+ (PSC 4.3+), paired and activated in Cloud Connect, LLM connection `gptoss120b` | Apps > Manage Apps; Cloud Connect; AI Toolkit > Connections | AI Toolkit shows as activated in Cloud Connect; the connection tests OK |
 | 1.4 Agent | `shadowaitriage` with the system prompt and 3 structured output fields | AI Toolkit > Agents | Status goes Creating, then Available (a few minutes) |

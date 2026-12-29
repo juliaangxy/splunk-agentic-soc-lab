@@ -51,11 +51,12 @@ index=soc_lab sourcetype=soclab:sse:genai | table _time user department app app_
 
    A new event arrives every minute; there are 14 kinds, so after 14 minutes you have seen them all.
 
-3. Check the detection. Go to **Security content > Content management**, search for `Shadow AI`, and confirm
+3. Check the detection. This rule turns the events into findings, which the playbook and agents work from later, so
+   nothing downstream works without it. Go to **Security content > Content management**, search for `Shadow AI`, and confirm
    **Shadow AI - Generative AI Use With Sensitive Data, Unsanctioned App or Personal Account - Rule** is enabled. It runs
-   every 5 minutes and fires on sensitive data (DLP label Confidential or Restricted), an app the CASB catalog does not
-   sanction, a personal app instance, or a detected secret. It is suppressed for an hour per user, device, app, app
-   instance and object, as a production detection would be.
+   every 2 minutes and fires on sensitive data (DLP label Confidential or Restricted), an app the CASB catalog does not
+   sanction, a personal app instance, or a detected secret. It is suppressed for an hour per test run, user, device, app,
+   app instance and object, as a production detection would be.
 4. Within 10 to 20 minutes, findings appear in **Mission Control**, titled "Generative AI use by ... on ...: <trigger>".
    12 of the 14 kinds of event produce one; the two everyday ones (approved tenant, Internal data) do not. Open a finding
    and read its description: it is what the playbook works from.
@@ -333,7 +334,7 @@ An allowlist on the website or the app cannot separate any of these pairs; the g
 | *Error in 'soclabbatch' command: This command must be the first command of a search* | Run the macro with a leading pipe: ``| `soclab_send_batch` `` (or use the **Send a test batch** button) |
 | Some findings of a batch get no verdict: the playbook escalates them, and `run_agent` failed in the playbook run | The SOAR asset's Splunk account ran out of concurrent searches (each finding's playbook runs one agent search, and a batch brings several at once). Tell your facilitator: that account's role needs 10 or more concurrent searches |
 | No events in `index=soc_lab` | The data app's input did not start: restart Splunk, or check **Settings > Data inputs > Scripts** |
-| Events but no findings | The detection runs every 5 minutes on the previous 5 minutes; wait 10 to 20 minutes. Each user, device, app, app instance and file produces at most one finding an hour |
+| Events but no findings | The detection runs every 2 minutes on the previous 2 minutes; wait 10 to 20 minutes (the background stream takes up to 14 minutes to cycle through every kind of event). Each test run, user, device, app, app instance and object produces at most one finding an hour |
 | No playbook run for a new finding | The automation rule is off, or names a different detection or playbook |
 | `run_agent` fails | Open the action's result: "Agent not found" (name, or the agent is not shared with the asset's account), or a search error |
 | The agent answers from Search, but `run_agent` fails with "User is not authorized to access agent 'shadowaipolicyanalyst'" | SOAR's `splunk` asset signs in as `soar_admin`, which can't read the agent. In **AI Toolkit > Agents**, open the agent's **Edit permissions**: Display for **App**, **Read** for `admin` (`soar_admin` has the `admin` role); running an agent needs no Write |
