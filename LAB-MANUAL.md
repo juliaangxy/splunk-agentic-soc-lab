@@ -153,13 +153,66 @@ Return your answer in the structured output fields: verdict (CLOSE_FALSE_POSITIV
 
 6. **Output > Structured output fields:** select **+** three times and add:
 
-| Field name | Kind | Required field | Output options | Description | Example value |
-|---|---|---|---|---|---|
-| `verdict` | Multiple choice | Ticked | `CLOSE_FALSE_POSITIVE`, then select **+ Output option** and add `ESCALATE` | leave empty | leave empty |
-| `reason` | Text | Ticked | not used | `One to three sentences explaining the verdict, citing document IDs` | leave empty |
-| `cited_documents` | Text | Ticked | not used | `IDs of the governance documents the verdict relies on` | leave empty |
+    - **Field 1: multiple choice.** Select **Multiple choice**, then:
 
-Select **Add** in each dialog. For `cited_documents`, if the dialog offers a list of values, tick it.
+        - Name:
+
+            ```text
+            verdict
+            ```
+
+        - Tick **Required field**.
+
+        - Output options (add the second with **+ Output option**):
+
+            ```text
+            CLOSE_FALSE_POSITIVE
+            ```
+
+            ```text
+            ESCALATE
+            ```
+
+        - Leave Description and Example value empty.
+        - Select **Add**.
+
+    - **Field 2: text.** Select **Text**, then:
+
+        - Name:
+
+            ```text
+            reason
+            ```
+
+        - Tick **Required field**.
+
+        - Description:
+
+            ```text
+            One to three sentences explaining the verdict, citing document IDs
+            ```
+
+        - Leave Example value empty.
+        - Select **Add**.
+
+    - **Field 3: text.** Select **Text**, then:
+
+        - Name:
+
+            ```text
+            cited_documents
+            ```
+
+        - Tick **Required field** (and, if the dialog offers a list of values, tick that).
+
+        - Description:
+
+            ```text
+            IDs of the governance documents the verdict relies on
+            ```
+
+        - Leave Example value empty.
+        - Select **Add**.
 
 Structured output gives automation a `verdict` field to branch on, instead of free text to parse.
 
