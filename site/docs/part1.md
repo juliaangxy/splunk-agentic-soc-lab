@@ -204,11 +204,14 @@ cannot know.
 
 ### With chat
 
-In the AI Toolkit, open **Agents**, select `shadowaipolicyanalyst` and open its chat. Paste a finding's description from
-Mission Control and ask, for example:
+1. In ES, open **Mission Control** (the analyst queue) and open a finding titled "Generative AI use by ...". If the
+   queue is empty, [send a test batch](setup.md#send-a-test-batch) and wait a few minutes.
+2. In the finding, find the **Description** field and copy its whole text.
+3. In the AI Toolkit, open **Agents**, select `shadowaipolicyanalyst` and open its chat.
+4. Type this question and paste the **Description** you copied in place of the placeholder:
 
-```text
-Is this approved use? <PASTE A FINDING'S DESCRIPTION HERE>
-```
+    ```text
+    Is this approved use? <PASTE THE FINDING'S DESCRIPTION HERE>
+    ```
 
 **Expected:** a reply with a verdict and a reason, in the structured fields.
