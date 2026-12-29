@@ -90,11 +90,13 @@ created it), use it as it is.
 
 6. **Output > Structured output fields:** select **+** three times and add:
 
-    | Field name | Kind | Settings |
-    |---|---|---|
-    | `verdict` | Multiple choice | Values `CLOSE_FALSE_POSITIVE` and `ESCALATE`; required |
-    | `reason` | Text | Required. Description: `One to three sentences explaining the verdict, citing document IDs` |
-    | `cited_documents` | Text | Required; a list of values if offered. Description: `IDs of the governance documents the verdict relies on` |
+    | Field name | Kind | Required field | Output options | Description | Example value |
+    |---|---|---|---|---|---|
+    | `verdict` | Multiple choice | Ticked | `CLOSE_FALSE_POSITIVE`, then select **+ Output option** and add `ESCALATE` | leave empty | leave empty |
+    | `reason` | Text | Ticked | not used | `One to three sentences explaining the verdict, citing document IDs` | leave empty |
+    | `cited_documents` | Text | Ticked | not used | `IDs of the governance documents the verdict relies on` | leave empty |
+
+    Select **Add** in each dialog. For `cited_documents`, if the dialog offers a list of values, tick it.
 
     Structured output gives automation a `verdict` field to branch on, instead of free text to parse.
 
@@ -102,7 +104,8 @@ created it), use it as it is.
    base connections** empty.
 8. **Advanced settings > Invocation configuration > Agent timeout duration:** select the pencil icon and set `180`
    (the default is 450). Leave **Max invocation per command** at 10.
-9. **Save.** The status shows **Creating** for a few minutes, then **Available**.
+9. **There is no separate Save:** each pop-up window saves its own change when you confirm it (**Add**, or the
+   confirm button of the pencil dialogs). Go back to **Agents** in the left menu.
 10. **Wait for Available before you go on.** In **AI Toolkit > Agents**, the **Status** column must no longer say
     **Creating**; it changes to **Available** after a few minutes (select the browser's refresh if it doesn't).
     The **Agent shadowaipolicyanalyst** row in **Check your stack** turns **OK** at the same time. If it is still
