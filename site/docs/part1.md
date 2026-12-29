@@ -104,7 +104,8 @@ created it), use it as it is.
    base connections** empty.
 8. **Advanced settings > Invocation configuration > Agent timeout duration:** select the pencil icon and set `180`
    (the default is 450). Leave **Max invocation per command** at 10.
-9. **Save.** The status shows **Creating** for a few minutes, then **Available**.
+9. **There is no separate Save:** each pop-up window saves its own change when you confirm it (**Add**, or the
+   confirm button of the pencil dialogs). Go back to **Agents** in the left menu.
 10. **Wait for Available before you go on.** In **AI Toolkit > Agents**, the **Status** column must no longer say
     **Creating**; it changes to **Available** after a few minutes (select the browser's refresh if it doesn't).
     The **Agent shadowaipolicyanalyst** row in **Check your stack** turns **OK** at the same time. If it is still
