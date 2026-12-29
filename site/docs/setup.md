@@ -37,10 +37,21 @@ token-signing certificate Cloud Connect needs, if the stack has none, and a page
 
 4. Check the detection: **Security content > Content management**, search for `Shadow AI`.
 
+    **Why this step matters:** the events from step 3 are only raw logs. This detection is the rule that reads them
+    and raises a finding in Mission Control for each one that needs a look. Those findings are what the triage
+    playbook and agents work from in the later parts, so if the rule is missing or disabled they get nothing to
+    triage, and nothing else in the lab will look broken until you wonder where the findings are.
+
     **Expected:** **Shadow AI - Generative AI Use With Sensitive Data, Unsanctioned App or Personal Account - Rule** is
     enabled. It runs every 2 minutes and fires on sensitive data (DLP label Confidential or Restricted), an app the CASB
-    catalog does not sanction, a personal app instance, or a detected secret. In the background stream, each user,
-    device, app, app instance and file produces at most one finding an hour.
+    catalog does not sanction, a personal app instance, or a detected secret. Open its row to see invocations and
+    successes: both should be above zero a few minutes after install. (ES lists it with the type "Event-based
+    detection"; that is how it labels a scheduled correlation search.)
+
+    Suppression: for each test run, user, device, app, app instance and object, it produces at most one finding an
+    hour. In the background stream (`test_run` = `stream`) that stops repeats flooding Mission Control, and each test
+    batch you send has its own run ID, so it always gets its own findings. 12 of the 14 kinds of event produce a
+    finding; the two everyday ones (approved tenant, Internal data) deliberately do not.
 
 ## 2. Check your stack
 
