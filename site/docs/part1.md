@@ -54,7 +54,21 @@ created it), use it as it is.
 
     Select **Create agent**.
 
-4. **Instructions > System prompt:** select the pencil icon and paste:
+4. **Permissions, before you configure the agent.** The agent now shows in the list with status **Creating** and
+   sharing **Private**. Open its **⋮** menu, select **Edit permissions** and set:
+
+    | Setting | Value |
+    |---|---|
+    | Display for | **App** |
+    | Read | `admin` |
+    | Write | nothing |
+
+    Leave every other box unticked, **Everyone** included. Running the agent needs only Read, and as its owner you can
+    always run and edit it. Read for `admin` is for `soar_admin`, the account SOAR's `splunk` asset signs in with (it
+    has the `admin` role). Without it, the agent works from your searches but the SOAR playbook in Part II can't run
+    it.
+
+5. Open the agent's **⋮** menu again and select **Edit agent**. **Instructions > System prompt:** select the pencil icon and paste:
 
     ```text
     You are a SOC analyst assistant. You review one generative AI activity finding and give a verdict: approved use (close as a false positive) or not (escalate), with a short reason.
@@ -74,7 +88,7 @@ created it), use it as it is.
     Return your answer in the structured output fields: verdict (CLOSE_FALSE_POSITIVE or ESCALATE), reason (one to three sentences, citing document IDs when documents were included) and cited_documents (the IDs of the documents the verdict relies on).
     ```
 
-5. **Output > Structured output fields:** select **+** three times and add:
+6. **Output > Structured output fields:** select **+** three times and add:
 
     | Field name | Kind | Settings |
     |---|---|---|
@@ -84,21 +98,9 @@ created it), use it as it is.
 
     Structured output gives automation a `verdict` field to branch on, instead of free text to parse.
 
-6. **Resources:** no MCP connections, skills or knowledge bases.
-7. **Agent timeout:** `180` seconds.
-8. **Save.** The status shows **Creating** for a few minutes, then **Available**.
-9. **Permissions:** in the agent list, open the agent's **Edit permissions** and set:
-
-    | Setting | Value |
-    |---|---|
-    | Display for | **App** |
-    | Read | `admin` |
-    | Write | nothing |
-
-    Leave every other box unticked, **Everyone** included. Running the agent needs only Read, and as its owner you can
-    always run and edit it. Read for `admin` is for `soar_admin`, the account SOAR's `splunk` asset signs in with (it
-    has the `admin` role). Without it, the agent works from your searches but the SOAR playbook in Part II can't run
-    it.
+7. **Resources:** no MCP connections, skills or knowledge bases.
+8. **Agent timeout:** `180` seconds.
+9. **Save.** The status shows **Creating** for a few minutes, then **Available**.
 
 ## 4. Ask the agent about findings
 
