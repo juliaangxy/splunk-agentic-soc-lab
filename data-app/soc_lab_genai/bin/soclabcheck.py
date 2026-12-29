@@ -188,18 +188,19 @@ class Checks:
             self.add("LLM connection %s" % LLM_CONNECTION, "OK", "%s / %s" % (row.get("provider"), row.get("model")))
         elif rows is None:
             self.add("LLM connection %s" % LLM_CONNECTION, "NEXT", "the AI Toolkit's connections can't be read yet",
-                     "Part I step 2 creates it")
+                     "Part I step 2: in AI Toolkit > Connections, add a connection named gptoss120b (exactly, lower case)")
         else:
             near = [n for n in names if n and n.lower() == LLM_CONNECTION]
             self.add("LLM connection %s" % LLM_CONNECTION, "NEXT",
                      "not created yet" + (" (there is %s: names are case-sensitive)" % near[0] if near else ""),
-                     "Part I step 2: AI Toolkit > Connections, Splunk Hosted Models, OpenAI GPT-OSS 120B")
+                     "Part I step 2: in AI Toolkit > Connections, add a connection named gptoss120b (exactly, lower case): "
+                     "provider Splunk Hosted Models, model OpenAI GPT-OSS 120B")
 
     def agent(self):
         rows = self.kv_names("aitk_agent_collection")
         row = next((r for r in rows or [] if r.get("name") == AGENT), None)
         if row is None:
-            self.add("Agent %s" % AGENT, "NEXT", "not created yet", "Part I step 3 creates it in Agent Launchpad")
+            self.add("Agent %s" % AGENT, "NEXT", "not created yet", "Part I step 3: in AI Toolkit > Agents, create an agent named shadowaipolicyanalyst (exactly, lower case)")
             return
         state = (((row.get("details") or {}).get("versions") or [{}])[-1]).get("state") or "?"
         if state == "Available":
