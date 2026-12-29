@@ -6,6 +6,19 @@ Participants never need this branch. The lab manual is the HTML site built from 
 
 Replace every `<PLACEHOLDER>` before running a command.
 
+## Before you start
+
+On the machine you run the commands from:
+
+| You need | For |
+|---|---|
+| Python 3.9 or newer | every script in `facilitator/` and `kb-stack/build.py` (tested on 3.9) |
+| `pip install -r facilitator/requirements.txt` | the one package that is not in the standard library: `boto3` (participant keys). A virtual environment keeps it out of your system Python: `python3 -m venv .venv && . .venv/bin/activate` first |
+| AWS CLI v2, signed in to the account that will host the shared vector store | `aws cloudformation deploy` in section 2 (rights for CloudFormation, S3 Vectors, Bedrock, Lambda, API Gateway and IAM, in `us-east-1`) |
+| Network access to the lab stacks' address on 443 | sections 3 and 4: the scripts talk to Splunk Web and the SOAR UI |
+
+Nothing else is installed: the provisioning scripts use only the Python standard library.
+
 | Placeholder | What it is |
 |---|---|
 | `<AWS_REGION>` | Region for the shared vector store, with Bedrock Titan Text Embeddings V2 (tested: `us-east-1`) |
@@ -27,7 +40,7 @@ facilitator material on `facilitator` only.
 2. Give participants the manual's address. It links to the repo (github.com/juliaangxy/splunk-agentic-soc-lab) in its
    header, and its commands already name it.
 
-Preview the manual locally: `pip install mkdocs-material`, then `bash site/build.sh` and open `site/build/index.html`, or
+Preview the manual locally: `pip install "mkdocs==1.6.1" "mkdocs-material==9.7.7"` (the versions `.github/workflows/pages.yml` builds with), then `bash site/build.sh` and open `site/build/index.html`, or
 `mkdocs serve -f site/mkdocs.yml`.
 
 ## 2. The shared vector store (Part III-B option 1)
@@ -35,6 +48,11 @@ Preview the manual locally: `pip install mkdocs-material`, then `bash site/build
 One deployment of the same CloudFormation stack participants can deploy themselves (option 2): the governance documents
 in an Amazon Bedrock knowledge base on S3 Vectors, behind API Gateway (`POST /search`, API keys, usage plan of 5
 requests/s and 5,000 a day per key) and a Lambda function. Cost: cents per lab day, nothing hourly while idle.
+
+**Region: use `us-east-1` (N. Virginia).** It is the only region this stack has been tested in, so replace
+`<AWS_REGION>` with `us-east-1` in every command below. The stack needs Amazon Bedrock knowledge bases, the Titan Text
+Embeddings V2 model and S3 Vectors; check that a different region offers all three before choosing it. Use the same
+region for the clean-up in section 7.
 
 ```bash
 python3 kb-stack/build.py
@@ -55,7 +73,6 @@ One key per participant, attached to the stack's usage plan. Writes `participant
 **it holds secrets**, keep it out of git and hand each person only their row.
 
 ```bash
-pip install boto3
 python3 facilitator/add_participant_keys.py --stack soclab-shared --region <AWS_REGION> --count 30 --csv participant-keys.csv
 ```
 

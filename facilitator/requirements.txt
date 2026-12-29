@@ -1,0 +1,3 @@
+# Python packages for running the lab (FACILITATOR.md). Install: pip install -r facilitator/requirements.txt
+# Everything else the facilitator scripts import is the Python 3 standard library.
+boto3>=1.34    # facilitator/add_participant_keys.py (participant API keys); api/deploy.py
