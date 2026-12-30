@@ -190,6 +190,29 @@ __SEARCH_CODE__
         IntegrationHttpMethod: POST
         Uri: !Sub arn:aws:apigateway:${AWS::Region}:lambda:path/2015-03-31/functions/${SearchFunction.Arn}/invocations
 
+  HealthResource:
+    Type: AWS::ApiGateway::Resource
+    Properties: {RestApiId: !Ref Api, ParentId: !GetAtt Api.RootResourceId, PathPart: health}
+
+  # GET /health answers {"status":"ok"} without calling Lambda. It needs the API key, so SOAR's
+  # "Test connectivity" (a GET on Base URL + endpoint) proves both the address and the key.
+  HealthMethod:
+    Type: AWS::ApiGateway::Method
+    Properties:
+      RestApiId: !Ref Api
+      ResourceId: !Ref HealthResource
+      HttpMethod: GET
+      AuthorizationType: NONE
+      ApiKeyRequired: true
+      Integration:
+        Type: MOCK
+        RequestTemplates: {application/json: '{"statusCode": 200}'}
+        IntegrationResponses:
+          - StatusCode: "200"
+            ResponseTemplates: {application/json: '{"status":"ok"}'}
+      MethodResponses:
+        - StatusCode: "200"
+
   InvokePermission:
     Type: AWS::Lambda::Permission
     Properties:
@@ -200,7 +223,7 @@ __SEARCH_CODE__
 
   Deployment:
     Type: AWS::ApiGateway::Deployment
-    DependsOn: SearchMethod
+    DependsOn: [SearchMethod, HealthMethod]
     Properties: {RestApiId: !Ref Api, StageName: lab}
 
   UsagePlan:
