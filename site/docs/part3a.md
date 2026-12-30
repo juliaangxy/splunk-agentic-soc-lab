@@ -44,13 +44,15 @@ index=notable eventtype=notable_suppression-shadow_ai_low_risk_corporate test_ru
 | table _time rule_title user app dlp_label instance_type
 ```
 
-All suppressed findings, from any suppression rule, with the rule's name:
+Everything the rule has suppressed in the last hour (any test batch, and the background stream):
 
 ```spl
-index=notable eventtype=notable_suppression-* earliest=-60m
-| rex field=eventtype "notable_suppression-(?<suppression>\S+)"
-| table _time rule_title suppression
+index=notable eventtype=notable_suppression-shadow_ai_low_risk_corporate earliest=-60m
+| table _time rule_title user app dlp_label instance_type test_run
 ```
+
+**Expected:** rows only for the 2 kinds of finding described above, from each batch you sent, and none with another
+`dlp_label` than `Public` or `Internal`.
 
 !!! info "Suppression hides; it does not stop automation"
     A suppressed finding still exists, and the automation rule still runs your playbook on it: it still gets an
