@@ -20,6 +20,12 @@ flowchart TB
 In an ES playbook the finding is available as data paths: `finding:finding_id` and `finding:description` for the
 standard fields, and `finding:consolidated_findings.<field>` for the fields our detection adds, such as `department`.
 
+!!! tip "Data paths can differ between ES versions"
+    The paths above were tested on ES 8.7. On another version, a path may be missing from the data-path list or
+    resolve to `None` in a run (for example `Department: None` in the agent's query). If that happens, search the list
+    for the field (try `descr` or `dep`), use the path it offers, and check the **Action result** of the `run_agent`
+    block after a run to see what the playbook really sent.
+
 ## 2. Add the four blocks
 
 Connect them in this order from the start block.
