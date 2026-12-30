@@ -166,12 +166,15 @@ Connect `add_comment` to the end block and **Save** the playbook.
 
 ## 4. Watch it work
 
-[Send a test batch](setup.md#send-a-test-batch).
+1. [Send a test batch](setup.md#send-a-test-batch). Note its ID, like `run-k7m2qp`: that is your `<TEST_RUN>`.
+2. In ES, open **Mission Control** and wait up to 10 minutes. Your batch's findings have `Test run: <TEST_RUN>` at the
+   end of their description.
+3. Open one of them and look under **Notes**.
+4. In SOAR, open the finding's container and its playbook run to see each block's input and output. A run takes about
+   30 seconds, most of it the agent.
 
-**Expected:** as the findings arrive (all within about 10 minutes), all 12 findings of your batch (*Test run: &lt;TEST_RUN&gt;*) have a note
-**AI policy analysis** with the agent's verdict and reason, and none is closed. New findings from the background stream
-get one too. In SOAR, open the finding's container and its playbook run to see each block's
-input and output (about 30 seconds per run, most of it the agent).
+**Expected:** all 12 findings of your batch have a note **AI policy analysis** with the agent's verdict and reason, and
+none is closed automatically. New findings from the background stream get one too.
 
 The comments are useful, but every finding still lands in the analyst queue, and without the company's governance
 documents the agent escalates almost all of them. Part III reduces that.
