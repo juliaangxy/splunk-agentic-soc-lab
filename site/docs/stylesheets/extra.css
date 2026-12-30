@@ -129,3 +129,5 @@ html .md-footer-meta.md-typeset .md-copyright__highlight a:hover { color: #fff; 
 .md-typeset ul { list-style-type: disc; }
 .md-typeset ul ul { list-style-type: circle; }
 .md-typeset ul ul ul { list-style-type: square; }
+/* diagrams: centre them in the content column */
+.md-typeset .mermaid { display: flex; justify-content: center; }
