@@ -190,7 +190,7 @@ uses `str.format`:
 
 | Placeholder | Data path |
 |---|---|
-| `{0}` | `finding:consolidated_findings.rule_description` |
+| `{0}` | `finding:description` |
 | `{1}` | `finding:consolidated_findings.department` |
 
 **Action `retrieve`.** App **HTTP**, action **post data**, asset `soclab_api`:
@@ -248,10 +248,10 @@ Verdict (agent shadowaipolicyanalyst): close as false positive. {0} Governance d
 | `{0}` | `run_agent:action_result.data.*.reason` |
 | `{1}` | `retrieve:action_result.data.*.parsed_response_body.document_ids` |
 
-then **Action** Enterprise Security **add finding or investigation note**: id `finding:id`, title
+then **Action** Enterprise Security **add finding or investigation note**: id `finding:finding_id`, title
 `AI policy analysis: false positive`, content `fp_note:formatted_data`;
 
-then **Action** Enterprise Security **update finding or investigation**: id `finding:id`, status `5` (Closed),
+then **Action** Enterprise Security **update finding or investigation**: id `finding:finding_id`, status `5` (Closed),
 disposition `disposition:2` (Benign Positive - Suspicious But Expected).
 
 ```text
@@ -265,7 +265,7 @@ Verdict (agent shadowaipolicyanalyst): escalate. {0} Governance documents retrie
 ```
 
 with the same two parameters, then **add finding or investigation note** (title `AI policy analysis: escalate`, content
-`esc_note:formatted_data`), then **update finding or investigation**: id `finding:id`, urgency `high`.
+`esc_note:formatted_data`), then **update finding or investigation**: id `finding:finding_id`, urgency `high`.
 
 **Save.** The automation rule from Part II already runs the playbook.
 
