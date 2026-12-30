@@ -170,12 +170,6 @@ there is `AI-EXC-005`. Without the header you get `403`.
     Leave these empty: **Username** and **Password (for HTTP basic auth)**, **URL to fetch oauth token from**,
     **Client ID** and **Client Secret (for OAuth)**, and **Timeout for HTTP calls**. Leave **HTTP Method for Test Connectivity** on `GET`, **Enable mock app mode** unticked, and **Advanced** closed.
 
-    To copy the header name:
-
-    ```text
-    x-api-key
-    ```
-
 3. Select **Save** at the bottom of the form.
 
 4. Select **Test connectivity**.
