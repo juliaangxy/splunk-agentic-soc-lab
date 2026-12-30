@@ -156,22 +156,30 @@ there is `AI-EXC-005`. Without the header you get `403`.
     soclab_api
     ```
 
-2. **Asset Settings:**
+2. Open the **Asset Settings** tab and fill in these fields. Scroll down: the form is long, and you only touch four
+   of its fields. Leave every other field empty, as it is.
 
-    | Field | Value |
+    | Field on the form | What to enter |
     |---|---|
-    | Base URL | `<API_BASE_URL>` |
-    | Auth token name | `x-api-key` |
-    | Auth token | `<API_KEY>` |
-    | Verify server certificate | On for options 1 and 2 (HTTPS); **off** for option 3 (HTTP) |
+    | **Base URL for making queries** (marked with a red star) | Your `<API_BASE_URL>`, for example `https://abc123defg.execute-api.us-east-1.amazonaws.com/lab`. No slash at the end. |
+    | **Type of authentication token** | It is pre-filled with `ph-auth-token`. **Replace it** with `x-api-key` (the HTTP app sends the token as a request header with this name). |
+    | **Value of authentication token** | Your `<API_KEY>`. |
+    | **Verify the HTTP server certificate by default** (checkbox, further down) | Ticked for options 1 and 2 (HTTPS). **Untick** it for option 3 (plain HTTP). |
+
+    Leave these empty: **Endpoint for test connectivity**, **Username** and **Password (for HTTP basic auth)**,
+    **URL to fetch oauth token from**, **Client ID** and **Client Secret (for OAuth)**, **Timeout for HTTP calls**.
+    Leave **HTTP Method for Test Connectivity** on `GET`, **Enable mock app mode** unticked, and **Advanced** closed.
+
+    To copy the header name:
 
     ```text
     x-api-key
     ```
 
-    The HTTP app sends the auth token as a request header with that name.
+3. Select **Save** at the bottom of the form.
 
-3. **Save**.
+You do not need to run **Test connectivity**: the asset has no test endpoint, so there is nothing for it to call. The
+first real call is the `retrieve` block in the next section.
 
 ## 3. Change the playbook
 
