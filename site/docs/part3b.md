@@ -229,38 +229,74 @@ Delete the `comment` and `add_comment` blocks, and after `run_agent` add:
 |---|---|---|
 | `run_agent:action_result.data.*.verdict` | `==` | `CLOSE_FALSE_POSITIVE` |
 
-**If true: Format `fp_note`**
+**If true** (the agent says to close): three blocks in a row.
 
-```text
-Verdict (agent shadowaipolicyanalyst): close as false positive. {0} Governance documents retrieved: {1}.
-```
+1. **Format `fp_note`.**
 
-| Placeholder | Data path |
-|---|---|
-| `{0}` | `run_agent:action_result.data.*.reason` |
-| `{1}` | `retrieve:action_result.data.*.parsed_response_body.document_ids` |
+    Template:
 
-then **Action** Enterprise Security **add finding or investigation note**: id `finding:finding_id`, title
-`AI policy analysis: false positive`, content `fp_note:formatted_data`;
+    ```text
+    Verdict (agent shadowaipolicyanalyst): close as false positive. {0} Governance documents retrieved: {1}.
+    ```
 
-then **Action** Enterprise Security **update finding or investigation**: id `finding:finding_id`, status `5` (Closed),
-disposition `disposition:2` (Benign Positive - Suspicious But Expected).
+    | Placeholder | Data path |
+    |---|---|
+    | `{0}` | `run_agent:action_result.data.*.reason` |
+    | `{1}` | `retrieve:action_result.data.*.parsed_response_body.document_ids` |
 
-**Else: Format `esc_note`**
+2. **Action `add_fp_note`.**
 
-```text
-Verdict (agent shadowaipolicyanalyst): escalate. {0} Governance documents retrieved: {1}. An analyst must review this finding.
-```
+    App Enterprise Security (green **ES** icon), action **add finding or investigation note**:
 
-| Placeholder | Data path |
-|---|---|
-| `{0}` | `run_agent:action_result.data.*.reason` |
-| `{1}` | `retrieve:action_result.data.*.parsed_response_body.document_ids` |
+    | Field | Value |
+    |---|---|
+    | id | `finding:finding_id` |
+    | title | `AI policy analysis: false positive` |
+    | content | `fp_note:formatted_data` |
 
-then **Action** Enterprise Security **add finding or investigation note**: id `finding:finding_id`, title
-`AI policy analysis: escalate`, content `esc_note:formatted_data`;
+3. **Action `close_finding`.**
 
-then **Action** Enterprise Security **update finding or investigation**: id `finding:finding_id`, urgency `high`.
+    App Enterprise Security, action **update finding or investigation**:
+
+    | Field | Value |
+    |---|---|
+    | id | `finding:finding_id` |
+    | status | `5` (Closed) |
+    | disposition | `disposition:2` (Benign Positive - Suspicious But Expected) |
+
+**Else** (anything else, which means escalate): three blocks in a row.
+
+1. **Format `esc_note`.**
+
+    Template:
+
+    ```text
+    Verdict (agent shadowaipolicyanalyst): escalate. {0} Governance documents retrieved: {1}. An analyst must review this finding.
+    ```
+
+    | Placeholder | Data path |
+    |---|---|
+    | `{0}` | `run_agent:action_result.data.*.reason` |
+    | `{1}` | `retrieve:action_result.data.*.parsed_response_body.document_ids` |
+
+2. **Action `add_esc_note`.**
+
+    App Enterprise Security, action **add finding or investigation note**:
+
+    | Field | Value |
+    |---|---|
+    | id | `finding:finding_id` |
+    | title | `AI policy analysis: escalate` |
+    | content | `esc_note:formatted_data` |
+
+3. **Action `escalate_finding`.**
+
+    App Enterprise Security, action **update finding or investigation**:
+
+    | Field | Value |
+    |---|---|
+    | id | `finding:finding_id` |
+    | urgency | `high` |
 
 **Save.** The automation rule from Part II already runs the playbook.
 
