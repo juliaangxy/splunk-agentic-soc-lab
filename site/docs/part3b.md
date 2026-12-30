@@ -205,14 +205,6 @@ uses `str.format`:
 | body | `search_body:formatted_data` |
 | headers | `{"Content-Type": "application/json"}` |
 
-```text
-/search
-```
-
-```text
-{"Content-Type": "application/json"}
-```
-
 ### Give the agent the documents
 
 Change the template of `agent_query` to:
@@ -226,10 +218,6 @@ and add a third parameter:
 | Placeholder | Data path |
 |---|---|
 | `{2}` | `retrieve:action_result.data.*.parsed_response_body.prompt_text` |
-
-```text
-retrieve:action_result.data.*.parsed_response_body.prompt_text
-```
 
 ### Add the false-positive pathway
 
@@ -258,18 +246,21 @@ then **Action** Enterprise Security **add finding or investigation note**: id `f
 then **Action** Enterprise Security **update finding or investigation**: id `finding:finding_id`, status `5` (Closed),
 disposition `disposition:2` (Benign Positive - Suspicious But Expected).
 
-```text
-disposition:2
-```
-
 **Else: Format `esc_note`**
 
 ```text
 Verdict (agent shadowaipolicyanalyst): escalate. {0} Governance documents retrieved: {1}. An analyst must review this finding.
 ```
 
-with the same two parameters, then **add finding or investigation note** (title `AI policy analysis: escalate`, content
-`esc_note:formatted_data`), then **update finding or investigation**: id `finding:finding_id`, urgency `high`.
+| Placeholder | Data path |
+|---|---|
+| `{0}` | `run_agent:action_result.data.*.reason` |
+| `{1}` | `retrieve:action_result.data.*.parsed_response_body.document_ids` |
+
+then **Action** Enterprise Security **add finding or investigation note**: id `finding:finding_id`, title
+`AI policy analysis: escalate`, content `esc_note:formatted_data`;
+
+then **Action** Enterprise Security **update finding or investigation**: id `finding:finding_id`, urgency `high`.
 
 **Save.** The automation rule from Part II already runs the playbook.
 
