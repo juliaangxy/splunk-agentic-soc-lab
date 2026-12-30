@@ -126,6 +126,12 @@ Variants: `splunk_app` (Splunk Show: the agent search runs through the Splunk ap
 as in the manual) and `http` (for a SOAR without the Splunk app: an HTTP asset `splunk_rest` to the search head's REST
 API). Both are validated.
 
+The playbooks use the data paths `finding:finding_id`, `finding:description` and
+`finding:consolidated_findings.department` (tested on ES 8.7; older builds used `finding:id` and
+`finding:consolidated_findings.rule_description`). After you import them on another ES version, open a block and
+check that each path is offered in the data-path list, or update it, then run a test batch and check the Action result
+of `run_agent`.
+
 Provision them (Python 3 standard library only). The scripts take the passwords and the key from environment variables,
 never from the command line: `SPLUNK_PASSWORD` (ES admin), `SOAR_PASSWORD` (SOAR admin) and `SOCLAB_API_KEY` (a
 participant key, for the `soclab_api` asset). Set them in one of two ways.

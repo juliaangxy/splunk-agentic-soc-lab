@@ -99,7 +99,7 @@ def note_block(name, fmt, title, callback=None):
 def %(name)s(%(sig)s):
     phantom.debug("%(name)s() called")
 
-    finding_data = phantom.collect2(container=container, datapath=["finding:id"])
+    finding_data = phantom.collect2(container=container, datapath=["finding:finding_id"])
     %(fmt)s = phantom.get_format_data(name="%(fmt)s")
 
     parameters = []
@@ -124,7 +124,7 @@ def update_block(name, fields):
 def %(name)s(%(sig)s):
     phantom.debug("%(name)s() called")
 
-    finding_data = phantom.collect2(container=container, datapath=["finding:id"])
+    finding_data = phantom.collect2(container=container, datapath=["finding:finding_id"])
 
     parameters = []
 
@@ -157,12 +157,12 @@ def on_finish(container, summary):
 
     return
 '''
-DESC = "finding:consolidated_findings.rule_description"
+DESC = "finding:description"
 DEPT = "finding:consolidated_findings.department"
 DOC_IDS = "retrieve:action_result.data.*.parsed_response_body.document_ids"
 SPLUNK_APP_ID, SPLUNK_ASSET = "91883aa8-9c81-470b-97a1-5d8f7995f560", "splunk"   # the Splunk app, asset name on Splunk Show
 FORM = json.dumps({"Content-Type": "application/x-www-form-urlencoded"})
-NOTE = lambda fmt, title: ("add finding or investigation note", {"id": "finding:id", "title": title, "content": fmt + ":formatted_data"})
+NOTE = lambda fmt, title: ("add finding or investigation note", {"id": "finding:finding_id", "title": title, "content": fmt + ":formatted_data"})
 
 
 DECISION_T = '''
@@ -284,10 +284,10 @@ def variant(v):
             ("format_fp_note", "code", "Format block: the false-positive note.", None),
             ("add_fp_note", "es", "Note on the finding.", NOTE("format_fp_note", "AI policy analysis: false positive")),
             ("close_finding", "es", "Close as Benign Positive - Suspicious But Expected.",
-             ("update finding or investigation", {"id": "finding:id", "status": CLOSED_STATUS, "disposition": BENIGN_DISPOSITION})),
+             ("update finding or investigation", {"id": "finding:finding_id", "status": CLOSED_STATUS, "disposition": BENIGN_DISPOSITION})),
             ("format_esc_note", "code", "Format block: the escalation note.", None),
             ("add_esc_note", "es", "Note on the finding.", NOTE("format_esc_note", "AI policy analysis: escalate")),
-            ("escalate_finding", "es", "Raise urgency to high.", ("update finding or investigation", {"id": "finding:id", "urgency": ESCALATE_URGENCY})),
+            ("escalate_finding", "es", "Raise urgency to high.", ("update finding or investigation", {"id": "finding:finding_id", "urgency": ESCALATE_URGENCY})),
         ]),
     }
 

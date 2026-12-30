@@ -9,10 +9,10 @@ stack (ES 8.7.1 with AI Toolkit 6.3.0, SOAR 8.7.0): real findings, the real auto
 ```
 CASB event (every minute) ─► ES detection (every 5 min) ─► finding in Mission Control
                                                                 │
-                                         automation rule "Shadow AI triage" (finding created)
+                                         automation rule "Shadow AI policy analysis" (finding created)
                                                                 │
                                                                 ▼
-SOAR playbook shadow_ai_triage (ES playbook type)
+SOAR playbook shadow_ai_policy_analysis (ES playbook type)
   search_body ─► retrieve ─────────────────────► agent_query ─► run_agent ─────────────► decision ─┬─► note + close (Benign Positive)
   (Format)       HTTP post data /search           (Format)       Splunk run query                    └─► note + urgency high
                  x-api-key                                       aiagent shadowaipolicyanalyst
@@ -21,7 +21,7 @@ SOAR playbook shadow_ai_triage (ES playbook type)
         API Gateway ─► Lambda ─► vector store (Bedrock KB): governance documents for the department
 ```
 
-Part 2 builds the playbook without the two retrieval blocks; Part 3 adds them to the same playbook.
+Part 2 builds the playbook without the two retrieval blocks and without the decision: it only comments. Part 3A adds an ES suppression. Part 3B adds the retrieval blocks and the decision to the same playbook.
 
 ## Step by step
 
@@ -33,12 +33,14 @@ Part 2 builds the playbook without the two retrieval blocks; Part 3 adds them to
 | 1.1 to 1.3 AI Toolkit, Cloud Connect, model | AI Toolkit 6.3+ (PSC 4.3+), paired and activated in Cloud Connect, LLM connection `gptoss120b` | Apps > Manage Apps; Cloud Connect; AI Toolkit > Connections | AI Toolkit shows as activated in Cloud Connect; the connection tests OK |
 | 1.4 Agent | `shadowaipolicyanalyst` with the system prompt and 3 structured output fields | AI Toolkit > Agents | Status goes Creating, then Available (a few minutes) |
 | 1.5 Try the agent (no documents) | `aiagent` on one finding with "Governance documents: none provided" | Search | `verdict` = ESCALATE: with no documents the agent does not guess (rule 6) |
-| 2.1 to 2.3 Playbook | Format `agent_query`, run query `run_agent`, decision on `verdict`, note + update on each branch | SOAR > Playbooks | Saves without validation errors |
-| 2.4 Automation rule | Finding created, Shadow AI detection, playbook `shadow_ai_triage` | ES > Configure > Splunk SOAR > Automation rules | Rule on |
-| 2.5 Watch (Part 2 result) | Every new finding runs the playbook | Mission Control (notes, urgency); SOAR (playbook runs) | **Every finding is escalated** (note "AI triage: escalate", urgency high): without the company's documents nothing can safely be closed |
-| 3.1 Connector | HTTP asset `soclab_api`, auth token name `x-api-key` | SOAR > Apps > HTTP | Saved |
-| 3.2 Retrieval | Format `search_body`, post data `retrieve` to `/search`, `agent_query` now passes the documents | The playbook run's `retrieve` result | `document_ids` lists the general documents (AI-POL-001, AI-REG-002, AI-DATA-003, AI-ESC-006) plus the department's exception if it has one (marketing: AI-EXC-004, legal: AI-EXC-005) |
-| 3.3 Watch (Part 3 result) | Every new finding: retrieve, then the agent decides, then close or escalate | Mission Control; SOAR | **5 of the 12 kinds are closed** as Benign Positive - Suspicious But Expected with a note citing the documents; **7 are escalated**; no real breach is closed |
+| 2.1 to 2.2 Playbook | Format `agent_query`, run query `run_agent`, Format `comment`, ES note `add_comment` | SOAR > Playbooks | Saves without validation errors |
+| 2.3 Automation rule | Finding created, Shadow AI detection, playbook `shadow_ai_policy_analysis` | ES > Configure > Splunk SOAR > Automation rules | Rule on |
+| 2.4 Watch (Part 2 result) | Every new finding runs the playbook | Mission Control (notes); SOAR (playbook runs) | **All 12 findings get an "AI policy analysis" note** with the agent's verdict and reason; none is closed automatically |
+| 3A.1 Suppression | `shadow_ai_low_risk_corporate`: Public or Internal data, corporate instance, no DLP match | ES > Configure > Findings and investigations > Suppressions | Saved and enabled |
+| 3A.2 Watch | The 2 low-risk kinds (Marketing's public press release in Claude, Support's Zoom AI Companion) leave the queue | Mission Control; `index=notable eventtype=notable_suppression-shadow_ai_low_risk_corporate` | 10 of the 12 findings in the queue; the playbook still comments on all 12 |
+| 3B.1 Connector | HTTP asset `soclab_api`: base URL, **Type of authentication token** `x-api-key`, endpoint for test connectivity `/health` | SOAR > Apps > HTTP | Saved; Test connectivity passes |
+| 3B.2 Retrieval and pathway | Format `search_body`, post data `retrieve` to `/search`, `agent_query` passes the documents, Decision on `verdict` with a close branch and an escalate branch | The playbook run's `retrieve` result | `document_ids` lists the general documents (AI-POL-001, AI-REG-002, AI-DATA-003, AI-ESC-006) plus the department's exception if it has one (marketing: AI-EXC-004, legal: AI-EXC-005) |
+| 3B.3 Watch (Part 3B result) | Every new finding: retrieve, then the agent decides, then close or escalate | Mission Control; SOAR; dashboard table **Findings from each test batch** | **5 of the 12 kinds are closed** as Benign Positive - Suspicious But Expected with a note citing the documents; **7 are escalated** (urgency high); `closed` = 5, `urgency_high` = 7; no real breach is closed |
 
 ## The governance documents (what the vector store holds)
 

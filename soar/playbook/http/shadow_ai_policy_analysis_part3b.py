@@ -23,7 +23,7 @@ def format_search_body(action=None, success=None, container=None, results=None, 
 
     # parameter list for template variable replacement
     parameters = [
-        "finding:consolidated_findings.rule_description",
+        "finding:description",
         "finding:consolidated_findings.department"
     ]
 
@@ -60,7 +60,7 @@ def format_agent_query(action=None, success=None, container=None, results=None, 
 
     # parameter list for template variable replacement
     parameters = [
-        "finding:consolidated_findings.rule_description",
+        "finding:description",
         "finding:consolidated_findings.department",
         "retrieve:action_result.data.*.parsed_response_body.prompt_text"
     ]
@@ -134,7 +134,7 @@ def format_fp_note(action=None, success=None, container=None, results=None, hand
 def add_fp_note(action=None, success=None, container=None, results=None, handle=None, filtered_artifacts=None, filtered_results=None, custom_function=None, loop_state_json=None, **kwargs):
     phantom.debug("add_fp_note() called")
 
-    finding_data = phantom.collect2(container=container, datapath=["finding:id"])
+    finding_data = phantom.collect2(container=container, datapath=["finding:finding_id"])
     format_fp_note = phantom.get_format_data(name="format_fp_note")
 
     parameters = []
@@ -155,7 +155,7 @@ def add_fp_note(action=None, success=None, container=None, results=None, handle=
 def close_finding(action=None, success=None, container=None, results=None, handle=None, filtered_artifacts=None, filtered_results=None, custom_function=None, loop_state_json=None, **kwargs):
     phantom.debug("close_finding() called")
 
-    finding_data = phantom.collect2(container=container, datapath=["finding:id"])
+    finding_data = phantom.collect2(container=container, datapath=["finding:finding_id"])
 
     parameters = []
 
@@ -193,7 +193,7 @@ def format_esc_note(action=None, success=None, container=None, results=None, han
 def add_esc_note(action=None, success=None, container=None, results=None, handle=None, filtered_artifacts=None, filtered_results=None, custom_function=None, loop_state_json=None, **kwargs):
     phantom.debug("add_esc_note() called")
 
-    finding_data = phantom.collect2(container=container, datapath=["finding:id"])
+    finding_data = phantom.collect2(container=container, datapath=["finding:finding_id"])
     format_esc_note = phantom.get_format_data(name="format_esc_note")
 
     parameters = []
@@ -214,7 +214,7 @@ def add_esc_note(action=None, success=None, container=None, results=None, handle
 def escalate_finding(action=None, success=None, container=None, results=None, handle=None, filtered_artifacts=None, filtered_results=None, custom_function=None, loop_state_json=None, **kwargs):
     phantom.debug("escalate_finding() called")
 
-    finding_data = phantom.collect2(container=container, datapath=["finding:id"])
+    finding_data = phantom.collect2(container=container, datapath=["finding:finding_id"])
 
     parameters = []
 

@@ -43,7 +43,7 @@
         }
       ],
       "globalCustomCode": "import phantom.rules as phantom\nimport json\nfrom datetime import datetime, timedelta\n",
-      "hash": "7e1538ed0e021712e4c2fe1f895e1f6cc30dbad6",
+      "hash": "8651ec09ab0a5eb956c630137e44f26bc6dd901b",
       "nodes": {
         "0": {
           "customCode": "def on_start(container):\n    phantom.debug(\"on_start() called\")\n\n    format_agent_query(container=container)\n\n    return\n\n",
@@ -63,7 +63,7 @@
           "y": 0
         },
         "1": {
-          "customCode": "def format_agent_query(action=None, success=None, container=None, results=None, handle=None, filtered_artifacts=None, filtered_results=None, custom_function=None, loop_state_json=None, **kwargs):\n    phantom.debug(\"format_agent_query() called\")\n\n    template = \"\"\"| aiagent agent_name=\"shadowaipolicyanalyst\" prompt=\"Finding: {0} Department: {1}\" | spath input=result_1\"\"\"\n\n    # parameter list for template variable replacement\n    parameters = [\n        \"finding:consolidated_findings.rule_description\",\n        \"finding:consolidated_findings.department\"\n    ]\n\n    phantom.format(container=container, template=template, parameters=parameters, name=\"format_agent_query\")\n\n    run_agent(container=container)\n\n    return\n\n",
+          "customCode": "def format_agent_query(action=None, success=None, container=None, results=None, handle=None, filtered_artifacts=None, filtered_results=None, custom_function=None, loop_state_json=None, **kwargs):\n    phantom.debug(\"format_agent_query() called\")\n\n    template = \"\"\"| aiagent agent_name=\"shadowaipolicyanalyst\" prompt=\"Finding: {0} Department: {1}\" | spath input=result_1\"\"\"\n\n    # parameter list for template variable replacement\n    parameters = [\n        \"finding:description\",\n        \"finding:consolidated_findings.department\"\n    ]\n\n    phantom.format(container=container, template=template, parameters=parameters, name=\"format_agent_query\")\n\n    run_agent(container=container)\n\n    return\n\n",
           "data": {
             "advanced": {
               "customName": "format agent query",
@@ -160,7 +160,7 @@
           "y": 450
         },
         "4": {
-          "customCode": "def add_comment(action=None, success=None, container=None, results=None, handle=None, filtered_artifacts=None, filtered_results=None, custom_function=None, loop_state_json=None, **kwargs):\n    phantom.debug(\"add_comment() called\")\n\n    finding_data = phantom.collect2(container=container, datapath=[\"finding:id\"])\n    format_comment = phantom.get_format_data(name=\"format_comment\")\n\n    parameters = []\n\n    for finding_data_item in finding_data:\n        if finding_data_item[0] is not None and format_comment is not None:\n            parameters.append({\n                \"id\": finding_data_item[0],\n                \"title\": \"AI policy analysis\",\n                \"content\": format_comment,\n            })\n\n    phantom.act(\"add finding or investigation note\", parameters=parameters, name=\"add_comment\", assets=[\"builtin_mc_connector\"])\n\n    return\n\n",
+          "customCode": "def add_comment(action=None, success=None, container=None, results=None, handle=None, filtered_artifacts=None, filtered_results=None, custom_function=None, loop_state_json=None, **kwargs):\n    phantom.debug(\"add_comment() called\")\n\n    finding_data = phantom.collect2(container=container, datapath=[\"finding:finding_id\"])\n    format_comment = phantom.get_format_data(name=\"format_comment\")\n\n    parameters = []\n\n    for finding_data_item in finding_data:\n        if finding_data_item[0] is not None and format_comment is not None:\n            parameters.append({\n                \"id\": finding_data_item[0],\n                \"title\": \"AI policy analysis\",\n                \"content\": format_comment,\n            })\n\n    phantom.act(\"add finding or investigation note\", parameters=parameters, name=\"add_comment\", assets=[\"builtin_mc_connector\"])\n\n    return\n\n",
           "data": {
             "advanced": {
               "customName": "add comment",
@@ -189,7 +189,7 @@
               "pauseValue": 2
             },
             "parameters": {
-              "id": "finding:id",
+              "id": "finding:finding_id",
               "title": "AI policy analysis",
               "content": "format_comment:formatted_data"
             },

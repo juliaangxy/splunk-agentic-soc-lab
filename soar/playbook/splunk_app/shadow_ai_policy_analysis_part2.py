@@ -23,7 +23,7 @@ def format_agent_query(action=None, success=None, container=None, results=None, 
 
     # parameter list for template variable replacement
     parameters = [
-        "finding:consolidated_findings.rule_description",
+        "finding:description",
         "finding:consolidated_findings.department"
     ]
 
@@ -73,7 +73,7 @@ def format_comment(action=None, success=None, container=None, results=None, hand
 def add_comment(action=None, success=None, container=None, results=None, handle=None, filtered_artifacts=None, filtered_results=None, custom_function=None, loop_state_json=None, **kwargs):
     phantom.debug("add_comment() called")
 
-    finding_data = phantom.collect2(container=container, datapath=["finding:id"])
+    finding_data = phantom.collect2(container=container, datapath=["finding:finding_id"])
     format_comment = phantom.get_format_data(name="format_comment")
 
     parameters = []

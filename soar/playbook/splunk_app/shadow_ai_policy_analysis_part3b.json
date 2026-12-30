@@ -99,7 +99,7 @@
         }
       ],
       "globalCustomCode": "import phantom.rules as phantom\nimport json\nfrom datetime import datetime, timedelta\n",
-      "hash": "6dfefeaabd22bdedb5efa054833ea9b7a35c07d8",
+      "hash": "47b2805622b091e4afe774997eca2520a064e36f",
       "nodes": {
         "0": {
           "customCode": "def on_start(container):\n    phantom.debug(\"on_start() called\")\n\n    format_search_body(container=container)\n\n    return\n\n",
@@ -119,7 +119,7 @@
           "y": 0
         },
         "1": {
-          "customCode": "def format_search_body(action=None, success=None, container=None, results=None, handle=None, filtered_artifacts=None, filtered_results=None, custom_function=None, loop_state_json=None, **kwargs):\n    phantom.debug(\"format_search_body() called\")\n\n    template = \"\"\"{{\"query\": \"{0}\", \"department\": \"{1}\"}}\"\"\"\n\n    # parameter list for template variable replacement\n    parameters = [\n        \"finding:consolidated_findings.rule_description\",\n        \"finding:consolidated_findings.department\"\n    ]\n\n    phantom.format(container=container, template=template, parameters=parameters, name=\"format_search_body\")\n\n    retrieve(container=container)\n\n    return\n\n",
+          "customCode": "def format_search_body(action=None, success=None, container=None, results=None, handle=None, filtered_artifacts=None, filtered_results=None, custom_function=None, loop_state_json=None, **kwargs):\n    phantom.debug(\"format_search_body() called\")\n\n    template = \"\"\"{{\"query\": \"{0}\", \"department\": \"{1}\"}}\"\"\"\n\n    # parameter list for template variable replacement\n    parameters = [\n        \"finding:description\",\n        \"finding:consolidated_findings.department\"\n    ]\n\n    phantom.format(container=container, template=template, parameters=parameters, name=\"format_search_body\")\n\n    retrieve(container=container)\n\n    return\n\n",
           "data": {
             "advanced": {
               "customName": "format search body",
@@ -193,7 +193,7 @@
           "y": 300
         },
         "3": {
-          "customCode": "def format_agent_query(action=None, success=None, container=None, results=None, handle=None, filtered_artifacts=None, filtered_results=None, custom_function=None, loop_state_json=None, **kwargs):\n    phantom.debug(\"format_agent_query() called\")\n\n    template = \"\"\"| aiagent agent_name=\"shadowaipolicyanalyst\" prompt=\"Finding: {0} Department: {1} Governance documents: {2}\" | spath input=result_1\"\"\"\n\n    # parameter list for template variable replacement\n    parameters = [\n        \"finding:consolidated_findings.rule_description\",\n        \"finding:consolidated_findings.department\",\n        \"retrieve:action_result.data.*.parsed_response_body.prompt_text\"\n    ]\n\n    phantom.format(container=container, template=template, parameters=parameters, name=\"format_agent_query\")\n\n    run_agent(container=container)\n\n    return\n\n",
+          "customCode": "def format_agent_query(action=None, success=None, container=None, results=None, handle=None, filtered_artifacts=None, filtered_results=None, custom_function=None, loop_state_json=None, **kwargs):\n    phantom.debug(\"format_agent_query() called\")\n\n    template = \"\"\"| aiagent agent_name=\"shadowaipolicyanalyst\" prompt=\"Finding: {0} Department: {1} Governance documents: {2}\" | spath input=result_1\"\"\"\n\n    # parameter list for template variable replacement\n    parameters = [\n        \"finding:description\",\n        \"finding:consolidated_findings.department\",\n        \"retrieve:action_result.data.*.parsed_response_body.prompt_text\"\n    ]\n\n    phantom.format(container=container, template=template, parameters=parameters, name=\"format_agent_query\")\n\n    run_agent(container=container)\n\n    return\n\n",
           "data": {
             "advanced": {
               "customName": "format agent query",
@@ -314,7 +314,7 @@
           "y": 900
         },
         "7": {
-          "customCode": "def add_fp_note(action=None, success=None, container=None, results=None, handle=None, filtered_artifacts=None, filtered_results=None, custom_function=None, loop_state_json=None, **kwargs):\n    phantom.debug(\"add_fp_note() called\")\n\n    finding_data = phantom.collect2(container=container, datapath=[\"finding:id\"])\n    format_fp_note = phantom.get_format_data(name=\"format_fp_note\")\n\n    parameters = []\n\n    for finding_data_item in finding_data:\n        if finding_data_item[0] is not None and format_fp_note is not None:\n            parameters.append({\n                \"id\": finding_data_item[0],\n                \"title\": \"AI policy analysis: false positive\",\n                \"content\": format_fp_note,\n            })\n\n    phantom.act(\"add finding or investigation note\", parameters=parameters, name=\"add_fp_note\", assets=[\"builtin_mc_connector\"], callback=close_finding)\n\n    return\n\n",
+          "customCode": "def add_fp_note(action=None, success=None, container=None, results=None, handle=None, filtered_artifacts=None, filtered_results=None, custom_function=None, loop_state_json=None, **kwargs):\n    phantom.debug(\"add_fp_note() called\")\n\n    finding_data = phantom.collect2(container=container, datapath=[\"finding:finding_id\"])\n    format_fp_note = phantom.get_format_data(name=\"format_fp_note\")\n\n    parameters = []\n\n    for finding_data_item in finding_data:\n        if finding_data_item[0] is not None and format_fp_note is not None:\n            parameters.append({\n                \"id\": finding_data_item[0],\n                \"title\": \"AI policy analysis: false positive\",\n                \"content\": format_fp_note,\n            })\n\n    phantom.act(\"add finding or investigation note\", parameters=parameters, name=\"add_fp_note\", assets=[\"builtin_mc_connector\"], callback=close_finding)\n\n    return\n\n",
           "data": {
             "advanced": {
               "customName": "add fp note",
@@ -343,7 +343,7 @@
               "pauseValue": 2
             },
             "parameters": {
-              "id": "finding:id",
+              "id": "finding:finding_id",
               "title": "AI policy analysis: false positive",
               "content": "format_fp_note:formatted_data"
             },
@@ -364,7 +364,7 @@
           "y": 1050
         },
         "8": {
-          "customCode": "def close_finding(action=None, success=None, container=None, results=None, handle=None, filtered_artifacts=None, filtered_results=None, custom_function=None, loop_state_json=None, **kwargs):\n    phantom.debug(\"close_finding() called\")\n\n    finding_data = phantom.collect2(container=container, datapath=[\"finding:id\"])\n\n    parameters = []\n\n    for finding_data_item in finding_data:\n        if finding_data_item[0] is not None:\n            parameters.append({\n                \"id\": finding_data_item[0],\n                \"status\": \"5\",\n                \"disposition\": \"disposition:2\",\n            })\n\n    phantom.act(\"update finding or investigation\", parameters=parameters, name=\"close_finding\", assets=[\"builtin_mc_connector\"])\n\n    return\n\n",
+          "customCode": "def close_finding(action=None, success=None, container=None, results=None, handle=None, filtered_artifacts=None, filtered_results=None, custom_function=None, loop_state_json=None, **kwargs):\n    phantom.debug(\"close_finding() called\")\n\n    finding_data = phantom.collect2(container=container, datapath=[\"finding:finding_id\"])\n\n    parameters = []\n\n    for finding_data_item in finding_data:\n        if finding_data_item[0] is not None:\n            parameters.append({\n                \"id\": finding_data_item[0],\n                \"status\": \"5\",\n                \"disposition\": \"disposition:2\",\n            })\n\n    phantom.act(\"update finding or investigation\", parameters=parameters, name=\"close_finding\", assets=[\"builtin_mc_connector\"])\n\n    return\n\n",
           "data": {
             "advanced": {
               "customName": "close finding",
@@ -393,7 +393,7 @@
               "pauseValue": 2
             },
             "parameters": {
-              "id": "finding:id",
+              "id": "finding:finding_id",
               "status": "5",
               "disposition": "disposition:2"
             },
@@ -438,7 +438,7 @@
           "y": 900
         },
         "10": {
-          "customCode": "def add_esc_note(action=None, success=None, container=None, results=None, handle=None, filtered_artifacts=None, filtered_results=None, custom_function=None, loop_state_json=None, **kwargs):\n    phantom.debug(\"add_esc_note() called\")\n\n    finding_data = phantom.collect2(container=container, datapath=[\"finding:id\"])\n    format_esc_note = phantom.get_format_data(name=\"format_esc_note\")\n\n    parameters = []\n\n    for finding_data_item in finding_data:\n        if finding_data_item[0] is not None and format_esc_note is not None:\n            parameters.append({\n                \"id\": finding_data_item[0],\n                \"title\": \"AI policy analysis: escalate\",\n                \"content\": format_esc_note,\n            })\n\n    phantom.act(\"add finding or investigation note\", parameters=parameters, name=\"add_esc_note\", assets=[\"builtin_mc_connector\"], callback=escalate_finding)\n\n    return\n\n",
+          "customCode": "def add_esc_note(action=None, success=None, container=None, results=None, handle=None, filtered_artifacts=None, filtered_results=None, custom_function=None, loop_state_json=None, **kwargs):\n    phantom.debug(\"add_esc_note() called\")\n\n    finding_data = phantom.collect2(container=container, datapath=[\"finding:finding_id\"])\n    format_esc_note = phantom.get_format_data(name=\"format_esc_note\")\n\n    parameters = []\n\n    for finding_data_item in finding_data:\n        if finding_data_item[0] is not None and format_esc_note is not None:\n            parameters.append({\n                \"id\": finding_data_item[0],\n                \"title\": \"AI policy analysis: escalate\",\n                \"content\": format_esc_note,\n            })\n\n    phantom.act(\"add finding or investigation note\", parameters=parameters, name=\"add_esc_note\", assets=[\"builtin_mc_connector\"], callback=escalate_finding)\n\n    return\n\n",
           "data": {
             "advanced": {
               "customName": "add esc note",
@@ -467,7 +467,7 @@
               "pauseValue": 2
             },
             "parameters": {
-              "id": "finding:id",
+              "id": "finding:finding_id",
               "title": "AI policy analysis: escalate",
               "content": "format_esc_note:formatted_data"
             },
@@ -488,7 +488,7 @@
           "y": 1050
         },
         "11": {
-          "customCode": "def escalate_finding(action=None, success=None, container=None, results=None, handle=None, filtered_artifacts=None, filtered_results=None, custom_function=None, loop_state_json=None, **kwargs):\n    phantom.debug(\"escalate_finding() called\")\n\n    finding_data = phantom.collect2(container=container, datapath=[\"finding:id\"])\n\n    parameters = []\n\n    for finding_data_item in finding_data:\n        if finding_data_item[0] is not None:\n            parameters.append({\n                \"id\": finding_data_item[0],\n                \"urgency\": \"high\",\n            })\n\n    phantom.act(\"update finding or investigation\", parameters=parameters, name=\"escalate_finding\", assets=[\"builtin_mc_connector\"])\n\n    return\n\n",
+          "customCode": "def escalate_finding(action=None, success=None, container=None, results=None, handle=None, filtered_artifacts=None, filtered_results=None, custom_function=None, loop_state_json=None, **kwargs):\n    phantom.debug(\"escalate_finding() called\")\n\n    finding_data = phantom.collect2(container=container, datapath=[\"finding:finding_id\"])\n\n    parameters = []\n\n    for finding_data_item in finding_data:\n        if finding_data_item[0] is not None:\n            parameters.append({\n                \"id\": finding_data_item[0],\n                \"urgency\": \"high\",\n            })\n\n    phantom.act(\"update finding or investigation\", parameters=parameters, name=\"escalate_finding\", assets=[\"builtin_mc_connector\"])\n\n    return\n\n",
           "data": {
             "advanced": {
               "customName": "escalate finding",
@@ -517,7 +517,7 @@
               "pauseValue": 2
             },
             "parameters": {
-              "id": "finding:id",
+              "id": "finding:finding_id",
               "urgency": "high"
             },
             "requiredParameters": [
