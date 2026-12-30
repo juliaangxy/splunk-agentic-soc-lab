@@ -34,7 +34,7 @@ Part 2 builds the playbook without the two retrieval blocks; Part 3 adds them to
 | 1.4 Agent | `shadowaipolicyanalyst` with the system prompt and 3 structured output fields | AI Toolkit > Agents | Status goes Creating, then Available (a few minutes) |
 | 1.5 Try the agent (no documents) | `aiagent` on one finding with "Governance documents: none provided" | Search | `verdict` = ESCALATE: with no documents the agent does not guess (rule 6) |
 | 2.1 to 2.3 Playbook | Format `agent_query`, run query `run_agent`, decision on `verdict`, note + update on each branch | SOAR > Playbooks | Saves without validation errors |
-| 2.4 Automation rule | Finding created, Shadow AI detection, playbook `shadow_ai_triage` | ES > Configure > All configurations > Splunk SOAR > Automation rules | Rule on |
+| 2.4 Automation rule | Finding created, Shadow AI detection, playbook `shadow_ai_triage` | ES > Configure > Splunk SOAR > Automation rules | Rule on |
 | 2.5 Watch (Part 2 result) | Every new finding runs the playbook | Mission Control (notes, urgency); SOAR (playbook runs) | **Every finding is escalated** (note "AI triage: escalate", urgency high): without the company's documents nothing can safely be closed |
 | 3.1 Connector | HTTP asset `soclab_api`, auth token name `x-api-key` | SOAR > Apps > HTTP | Saved |
 | 3.2 Retrieval | Format `search_body`, post data `retrieve` to `/search`, `agent_query` now passes the documents | The playbook run's `retrieve` result | `document_ids` lists the general documents (AI-POL-001, AI-REG-002, AI-DATA-003, AI-ESC-006) plus the department's exception if it has one (marketing: AI-EXC-004, legal: AI-EXC-005) |

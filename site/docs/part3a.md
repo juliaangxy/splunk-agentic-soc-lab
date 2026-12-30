@@ -5,7 +5,7 @@ with nothing caught by DLP. ES can take those out of the analyst queue natively,
 
 ## 1. Create the suppression
 
-1. In ES, go to **Configure > All configurations > Findings and investigations > Suppressions** and create a new
+1. In ES, go to **Configure > Findings and investigations > Suppressions** and create a new
    suppression (field names can differ slightly between ES versions).
 2. **Name:**
 

@@ -311,7 +311,7 @@ placeholders, and every other curly brace must be doubled (Part 3 has one).
 
 ### 2.4 Run the playbook on every new finding
 
-1. In ES, go to **Configure > All configurations > Splunk SOAR > Automation rules** and create a rule:
+1. In ES, go to **Configure > Splunk SOAR > Automation rules** and create a rule:
 
 | Field | Value |
 |---|---|
