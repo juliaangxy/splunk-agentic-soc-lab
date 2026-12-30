@@ -69,7 +69,8 @@ def %(name)s(%(sig)s):
 ''' % {"name": name, "sig": SIG, "template": template, "params": ",\n".join('        "%s"' % p for p in params), "nxt": nxt}
 
 
-def post_block(name, fmt, asset, location, headers, callback):
+def post_block(name, fmt, asset, location, headers, callback, verify=False):
+    verify_line = '            "verify_certificate": True,\n' if verify else ""
     return '''
 @phantom.playbook_block()
 def %(name)s(%(sig)s):
@@ -81,7 +82,7 @@ def %(name)s(%(sig)s):
 
     if %(fmt)s is not None:
         parameters.append({
-            "body": %(fmt)s,
+%(verify)s            "body": %(fmt)s,
             "headers": %(headers)s,
             "location": "%(location)s",
         })
@@ -89,7 +90,7 @@ def %(name)s(%(sig)s):
     phantom.act("post data", parameters=parameters, name="%(name)s", assets=["%(asset)s"], callback=%(callback)s)
 
     return
-''' % {"name": name, "sig": SIG, "fmt": fmt, "asset": asset, "location": location, "headers": headers, "callback": callback}
+''' % {"name": name, "sig": SIG, "fmt": fmt, "asset": asset, "location": location, "headers": headers, "callback": callback, "verify": verify_line}
 
 
 def note_block(name, fmt, title, callback=None):
@@ -138,7 +139,7 @@ def %(name)s(%(sig)s):
     phantom.act("update finding or investigation", parameters=parameters, name="%(name)s", assets=["%(es)s"])
 
     return
-''' % {"name": name, "sig": SIG, "es": ES_ASSET, "fields": "\n".join('                "%s": "%s",' % kv for kv in fields.items())}
+''' % {"name": name, "sig": SIG, "es": ES_ASSET, "fields": "\n".join('                "%s": %s,' % (k, v if v.isdigit() else '"%s"' % v) for k, v in fields.items())}
 
 
 START = '''
@@ -205,6 +206,8 @@ def %(name)s(%(sig)s):
         parameters.append({
             "query": %(fmt)s,
             "command": "| makeresults",
+            "search_mode": "smart",
+            "add_raw_field": True,
         })
 
     phantom.act("run query", parameters=parameters, name="%(name)s", assets=["%(asset)s"], callback=%(callback)s)
@@ -248,7 +251,7 @@ def variant(v):
                       "then close the finding as a benign positive or escalate it, with a note.")
               + START % "format_search_body"
               + fmt_block("format_search_body", '{{"query": "{0}", "department": "{1}"}}', [DESC, DEPT], "retrieve")
-              + post_block("retrieve", "format_search_body", API_ASSET, "/search", JSON_HEADERS, "format_agent_query")
+              + post_block("retrieve", "format_search_body", API_ASSET, "/search", JSON_HEADERS, "format_agent_query", verify=True)
               + fmt_block("format_agent_query", q3, [DESC, DEPT, "retrieve:action_result.data.*.parsed_response_body.prompt_text"], "run_agent")
               + run("decision_1")
               + decision

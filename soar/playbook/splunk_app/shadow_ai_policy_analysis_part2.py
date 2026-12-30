@@ -45,6 +45,8 @@ def run_agent(action=None, success=None, container=None, results=None, handle=No
         parameters.append({
             "query": format_agent_query,
             "command": "| makeresults",
+            "search_mode": "smart",
+            "add_raw_field": True,
         })
 
     phantom.act("run query", parameters=parameters, name="run_agent", assets=["splunk"], callback=format_comment)

@@ -43,7 +43,7 @@
         }
       ],
       "globalCustomCode": "import phantom.rules as phantom\nimport json\nfrom datetime import datetime, timedelta\n",
-      "hash": "8651ec09ab0a5eb956c630137e44f26bc6dd901b",
+      "hash": "c7b23c8396aa174bc8a0a37d2a99f536753bee49",
       "nodes": {
         "0": {
           "customCode": "def on_start(container):\n    phantom.debug(\"on_start() called\")\n\n    format_agent_query(container=container)\n\n    return\n\n",
@@ -87,7 +87,7 @@
           "y": 150
         },
         "2": {
-          "customCode": "def run_agent(action=None, success=None, container=None, results=None, handle=None, filtered_artifacts=None, filtered_results=None, custom_function=None, loop_state_json=None, **kwargs):\n    phantom.debug(\"run_agent() called\")\n\n    format_agent_query = phantom.get_format_data(name=\"format_agent_query\")\n\n    parameters = []\n\n    if format_agent_query is not None:\n        parameters.append({\n            \"query\": format_agent_query,\n            \"command\": \"| makeresults\",\n        })\n\n    phantom.act(\"run query\", parameters=parameters, name=\"run_agent\", assets=[\"splunk\"], callback=format_comment)\n\n    return\n\n",
+          "customCode": "def run_agent(action=None, success=None, container=None, results=None, handle=None, filtered_artifacts=None, filtered_results=None, custom_function=None, loop_state_json=None, **kwargs):\n    phantom.debug(\"run_agent() called\")\n\n    format_agent_query = phantom.get_format_data(name=\"format_agent_query\")\n\n    parameters = []\n\n    if format_agent_query is not None:\n        parameters.append({\n            \"query\": format_agent_query,\n            \"command\": \"| makeresults\",\n            \"search_mode\": \"smart\",\n            \"add_raw_field\": True,\n        })\n\n    phantom.act(\"run query\", parameters=parameters, name=\"run_agent\", assets=[\"splunk\"], callback=format_comment)\n\n    return\n\n",
           "data": {
             "advanced": {
               "customName": "run agent",

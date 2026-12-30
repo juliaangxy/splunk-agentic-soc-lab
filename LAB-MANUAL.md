@@ -602,13 +602,13 @@ and add a third parameter:
 
 Delete the `comment` and `add_comment` blocks, and after `run_agent` add:
 
-**Decision.** The Decision block gives you two branches, **Condition 1** and **Condition 2**. Set **Condition 1** to:
+**Decision.** The block has an **If** (shown on the canvas as **Condition 1**) and an **Else** (**Condition 2**). The **Else** needs nothing: it catches every other verdict. Fill in the **If** condition:
 
 | Left | Operator | Right |
 |---|---|---|
 | `run_agent:action_result.data.*.verdict` | `==` | `CLOSE_FALSE_POSITIVE` |
 
-**Condition 1** (the verdict is `CLOSE_FALSE_POSITIVE`, so the agent says to close): connect three blocks in a row to this branch.
+**If** / Condition 1 (the verdict is `CLOSE_FALSE_POSITIVE`, so the agent says to close): connect three blocks in a row to this branch.
 
 1. **Format `fp_note`.**
 
@@ -643,7 +643,7 @@ Delete the `comment` and `add_comment` blocks, and after `run_agent` add:
     | status | `5` (Closed) |
     | disposition | `disposition:2` (Benign Positive - Suspicious But Expected) |
 
-**Condition 2** (every other verdict, which means escalate): connect three blocks in a row to this branch.
+**Else** / Condition 2 (every other verdict, which means escalate): connect three blocks in a row to this branch.
 
 1. **Format `esc_note`.**
 

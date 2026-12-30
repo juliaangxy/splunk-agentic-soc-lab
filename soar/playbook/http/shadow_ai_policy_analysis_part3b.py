@@ -43,6 +43,7 @@ def retrieve(action=None, success=None, container=None, results=None, handle=Non
 
     if format_search_body is not None:
         parameters.append({
+            "verify_certificate": True,
             "body": format_search_body,
             "headers": "{\"Content-Type\": \"application/json\"}",
             "location": "/search",
@@ -163,7 +164,7 @@ def close_finding(action=None, success=None, container=None, results=None, handl
         if finding_data_item[0] is not None:
             parameters.append({
                 "id": finding_data_item[0],
-                "status": "5",
+                "status": 5,
                 "disposition": "disposition:2",
             })
 
