@@ -1,6 +1,6 @@
 AWSTemplateFormatVersion: "2010-09-09"
 Description: >-
-  Agentic SOC lab, Part III-B option 2: your own AI governance vector store. Downloads the governance documents (GitHub
+  Agentic SOC lab, Part III-B: AI governance vector store. Downloads the governance documents (GitHub
   raw URLs or S3), builds an Amazon Bedrock knowledge base on S3 Vectors, and exposes it as POST /search behind API
   Gateway with an API key: the same contract as the shared lab API, so the SOAR playbook works unchanged.
 

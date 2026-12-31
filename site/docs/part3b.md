@@ -43,6 +43,11 @@ All three options expose the same API, so the playbook is identical: `POST /sear
     **You need:** an AWS account with access to Amazon Bedrock's Titan Text Embeddings V2 model in the region (tested in
     `us-east-1`), and AWS CloudShell or a terminal with the AWS CLI.
 
+    Choose your region and a name for the stack. Every command below picks them up; leave the boxes empty to use
+    `us-east-1` and `soclab-kb`.
+
+    <div id="opt2-values"></div>
+
     1. Get the template: download [soclab-kb-stack.yaml](downloads/soclab-kb-stack.yaml) and upload it to CloudShell
        (**Actions > Upload file**), or build it from the repo (it inlines two small Lambda functions):
 
@@ -57,7 +62,7 @@ All three options expose the same API, so the playbook is identical: `POST /sear
     2. Deploy it, from the folder that holds `soclab-kb-stack.yaml`:
 
         ```bash
-        aws cloudformation deploy --region us-east-1 --stack-name soclab-kb \
+        aws cloudformation deploy --region <AWS_REGION> --stack-name <STACK_NAME> \
           --template-file soclab-kb-stack.yaml --capabilities CAPABILITY_IAM \
           --parameter-overrides DocsBaseUrl=https://raw.githubusercontent.com/juliaangxy/splunk-agentic-soc-lab/main/kb/docs/
         ```
@@ -65,7 +70,7 @@ All three options expose the same API, so the playbook is identical: `POST /sear
     3. Read the outputs:
 
         ```bash
-        aws cloudformation describe-stacks --region us-east-1 --stack-name soclab-kb \
+        aws cloudformation describe-stacks --region <AWS_REGION> --stack-name <STACK_NAME> \
           --query "Stacks[0].Outputs" --output table
         ```
 
@@ -74,8 +79,8 @@ All three options expose the same API, so the playbook is identical: `POST /sear
     4. Print your key (this is the `GetApiKeyCommand` output; it is your `<API_KEY>`):
 
         ```bash
-        aws apigateway get-api-key --region us-east-1 --include-value --query value --output text \
-          --api-key $(aws cloudformation describe-stack-resource --region us-east-1 --stack-name soclab-kb \
+        aws apigateway get-api-key --region <AWS_REGION> --include-value --query value --output text \
+          --api-key $(aws cloudformation describe-stack-resource --region <AWS_REGION> --stack-name <STACK_NAME> \
             --logical-resource-id ApiKey --query StackResourceDetail.PhysicalResourceId --output text)
         ```
 
@@ -97,7 +102,7 @@ All three options expose the same API, so the playbook is identical: `POST /sear
     why the stack uses S3 Vectors. When you are done:
 
     ```bash
-    aws cloudformation delete-stack --region us-east-1 --stack-name soclab-kb
+    aws cloudformation delete-stack --region <AWS_REGION> --stack-name <STACK_NAME>
     ```
 
 === "Option 3: open source, in Docker"

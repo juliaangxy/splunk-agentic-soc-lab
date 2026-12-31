@@ -110,18 +110,18 @@
 .md-footer-meta { background: #000; }
 
 /* ---------- "Your values" form (Before you start) ---------- */
-#lab-values { margin: 1rem 0 1.4rem; padding: 1rem 1.1rem; border: 1px solid var(--line-soft); border-left: 3px solid transparent; border-image: none; border-radius: 10px; background: var(--paper-2); position: relative; }
-#lab-values::before { content: ""; position: absolute; left: -1px; top: -1px; bottom: -1px; width: 3px; border-radius: 10px 0 0 10px; background: var(--grad); }
-#lab-values h4 { margin: 0 0 .7rem; font-size: .8rem; }
-#lab-values .lv-grid { display: grid; grid-template-columns: max-content 1fr; gap: .45rem .8rem; align-items: center; }
-#lab-values label { font-family: var(--md-code-font-family); font-size: .7rem; font-weight: 700; }
-#lab-values input { width: 100%; padding: .35rem .5rem; font-size: .72rem; border: 1px solid var(--line-soft); border-radius: 6px; background: var(--md-default-bg-color); color: var(--md-default-fg-color); }
-#lab-values input:focus { outline: 2px solid var(--magenta); border-color: transparent; }
-#lab-values .lv-actions { margin-top: .8rem; display: flex; gap: .6rem; align-items: center; }
-#lab-values button { font-weight: 700; font-size: .7rem; padding: .35rem .9rem; border-radius: 6px; border: 0; cursor: pointer; color: #fff; background: var(--grad); }
-#lab-values button.lv-clear { background: transparent; color: var(--text-soft); border: 1px solid var(--line-soft); }
-#lab-values .lv-status { font-size: .68rem; color: var(--text-soft); }
-@media (max-width: 600px) { #lab-values .lv-grid { grid-template-columns: 1fr; } }
+#lab-values, #opt2-values { margin: 1rem 0 1.4rem; padding: 1rem 1.1rem; border: 1px solid var(--line-soft); border-left: 3px solid transparent; border-image: none; border-radius: 10px; background: var(--paper-2); position: relative; }
+#lab-values::before, #opt2-values::before { content: ""; position: absolute; left: -1px; top: -1px; bottom: -1px; width: 3px; border-radius: 10px 0 0 10px; background: var(--grad); }
+#lab-values h4, #opt2-values h4 { margin: 0 0 .7rem; font-size: .8rem; }
+#lab-values .lv-grid, #opt2-values .lv-grid { display: grid; grid-template-columns: max-content 1fr; gap: .45rem .8rem; align-items: center; }
+#lab-values label, #opt2-values label { font-family: var(--md-code-font-family); font-size: .7rem; font-weight: 700; }
+#lab-values input, #opt2-values input { width: 100%; padding: .35rem .5rem; font-size: .72rem; border: 1px solid var(--line-soft); border-radius: 6px; background: var(--md-default-bg-color); color: var(--md-default-fg-color); }
+#lab-values input:focus, #opt2-values input:focus { outline: 2px solid var(--magenta); border-color: transparent; }
+#lab-values .lv-actions, #opt2-values .lv-actions { margin-top: .8rem; display: flex; gap: .6rem; align-items: center; }
+#lab-values button, #opt2-values button { font-weight: 700; font-size: .7rem; padding: .35rem .9rem; border-radius: 6px; border: 0; cursor: pointer; color: #fff; background: var(--grad); }
+#lab-values button.lv-clear, #opt2-values button.lv-clear { background: transparent; color: var(--text-soft); border: 1px solid var(--line-soft); }
+#lab-values .lv-status, #opt2-values .lv-status { font-size: .68rem; color: var(--text-soft); }
+@media (max-width: 600px) { #lab-values .lv-grid, #opt2-values .lv-grid { grid-template-columns: 1fr; } }
 /* the lab repo link in the footer */
 html .md-footer-meta.md-typeset .md-copyright__highlight a { color: #FF9CCB; }
 html .md-footer-meta.md-typeset .md-copyright__highlight a:hover { color: #fff; }
