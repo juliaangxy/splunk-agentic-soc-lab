@@ -510,7 +510,8 @@ documents that apply: the general ones plus that department's exceptions, never 
 put their own vector store behind the same kind of API. What the six documents say, and what the API returns: see
 [LAB-FLOW.md, The governance documents](LAB-FLOW.md#the-governance-documents-what-the-vector-store-holds).
 
-Your instructor gives you `<API_BASE_URL>` and `<API_KEY>` (the shared lab vector store). The lab guide also describes
+Your instructor gives you `<API_BASE_URL>` and `<API_KEY>` (the shared lab vector store). **Use your own key, not
+another participant's.** The lab guide also describes
 two ways to run your own (CloudFormation, or Docker); the playbook is identical.
 
 #### Test the API first

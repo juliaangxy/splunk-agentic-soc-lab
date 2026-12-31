@@ -30,7 +30,7 @@ All three options expose the same API, so the playbook is identical: `POST /sear
     whole class and gives you:
 
     - `<API_BASE_URL>`, like `https://abc123defg.execute-api.us-east-1.amazonaws.com/lab`
-    - `<API_KEY>`, your personal key
+    - `<API_KEY>`, your personal key. **Use your own, not another participant's.**
 
     Nothing to deploy. Go to [Test it](#test-it).
 
