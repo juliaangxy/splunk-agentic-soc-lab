@@ -79,7 +79,7 @@
     var status = box.querySelector(".lv-status");
     box.querySelector(".lv-save").addEventListener("click", function () {
       var nv = {};
-      Object.keys(DEFAULTS).forEach(function (k) { if (v[k]) nv[k] = v[k]; });  // kept: set in Part III-B
+      Object.keys(DEFAULTS).concat(["DOCKER_API_KEY"]).forEach(function (k) { if (v[k]) nv[k] = v[k]; });  // kept: set in Part III-B
       box.querySelectorAll("input").forEach(function (i) {
         var val = i.value.trim().replace(/\/+$/, "");
         if (val) nv[i.dataset.name] = val;
@@ -115,9 +115,38 @@
     });
   }
 
+  // Part III-B option 3: the reader's own key (never the shared lab key) and the container host.
+  function opt3form() {
+    var box = document.getElementById("opt3-values");
+    if (!box || box.dataset.done) return;
+    box.dataset.done = "1";
+    box.innerHTML = "<h4>Your values</h4><div class='lv-grid'>" +
+      "<label for='ov-DOCKER_API_KEY'>&lt;DOCKER_API_KEY&gt;</label><input id='ov-DOCKER_API_KEY' data-name='DOCKER_API_KEY' placeholder='any long random string' autocomplete='off' spellcheck='false'>" +
+      "<label for='ov-CONTAINER_HOST'>&lt;CONTAINER_HOST&gt;</label><input id='ov-CONTAINER_HOST' data-name='CONTAINER_HOST' placeholder='the host address as SOAR sees it, e.g. 192.168.1.50' autocomplete='off' spellcheck='false'>" +
+      "</div><div class='lv-actions'><button type='button' class='lv-save'>Generate a key</button>" +
+      "<span class='lv-status'>The commands update as you type. Your key also becomes the &lt;API_KEY&gt; in the rest of the guide.</span></div>";
+    var v = load();
+    box.querySelectorAll("input").forEach(function (i) {
+      var n = i.dataset.name;
+      i.value = v[n] || "";
+      i.addEventListener("input", function () {
+        var cur = load(), val = i.value.trim();
+        if (val) cur[n] = val; else delete cur[n];
+        if (n === "DOCKER_API_KEY") { if (val) cur.API_KEY = val; }
+        save(cur); fill();
+      });
+    });
+    box.querySelector(".lv-save").addEventListener("click", function () {
+      var a = new Uint8Array(24); crypto.getRandomValues(a);
+      var k = Array.prototype.map.call(a, function (b) { return ("0" + b.toString(16)).slice(-2); }).join("");
+      var i = document.getElementById("ov-DOCKER_API_KEY");
+      i.value = k; i.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+  }
+
   function run() {
     document.querySelectorAll(".md-typeset code").forEach(wrap);
-    form(); opt2form(); fill();
+    form(); opt2form(); opt3form(); fill();
   }
   if (window.document$ && window.document$.subscribe) window.document$.subscribe(run);
   else document.addEventListener("DOMContentLoaded", run);

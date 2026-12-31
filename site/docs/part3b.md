@@ -115,14 +115,31 @@ All three options expose the same API, so the playbook is identical: `POST /sear
     a VM in the same network as SOAR, with its firewall or security group allowing SOAR's address. A laptop behind NAT
     will not work for SOAR, but is fine for trying the API.
 
-    1. Choose a key (any long random string): it is your `<API_KEY>`. Build and start the container on that host:
+    !!! warning "Your SOAR must be able to reach the container"
+        The `retrieve` block runs on SOAR, not on your laptop, so SOAR opens the connection to the container. Wherever you
+        run it, check that SOAR can get to it on TCP port 5003:
+
+        - **SOAR in the cloud** (Splunk Show, Splunk Cloud, any hosted SOAR): it cannot reach `localhost`, a laptop behind
+          NAT, or a private address such as `10.x.x.x` or `192.168.x.x`. Run the container on a host with an address SOAR
+          can reach, for example a VM with a public IP, and let only SOAR's address through the firewall or security group.
+        - **SOAR you host yourself:** a host on the same network works.
+        - **Never `localhost` or `127.0.0.1`** as `<CONTAINER_HOST>`: that would mean SOAR's own machine.
+
+        Step 2 (**Test connectivity** on `/health`) is the check: if it fails, nothing after it will work.
+
+    Choose your own key (any long random string; **Generate a key** makes one) and enter the host's address. The commands
+    below fill in as you type, and your key also becomes the `<API_KEY>` in the rest of the guide.
+
+    <div id="opt3-values"></div>
+
+    1. Build and start the container on that host:
 
         ```bash
         git clone https://github.com/juliaangxy/splunk-agentic-soc-lab.git
         cd splunk-agentic-soc-lab
         docker build -f vector-store-docker/Dockerfile -t soclab-vector-store .
         docker run -d --name soclab-vector-store --restart unless-stopped -p 5003:8080 \
-          -e API_KEY='<API_KEY>' soclab-vector-store
+          -e API_KEY='<DOCKER_API_KEY>' soclab-vector-store
         ```
 
     2. Check it:

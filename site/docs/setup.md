@@ -5,11 +5,25 @@
 Each participant has one Splunk Enterprise Security (ES) 8.x instance paired with one Splunk SOAR instance (for example
 from Splunk Show), and the admin logins for both.
 
-Your facilitator has prepared the parts you can't do in the lab's time: ES paired with SOAR, the Splunk app in SOAR
-with its asset `splunk`, and AI Toolkit 6.3+ with Python for Scientific Computing 4.3+. You pair Cloud Connect yourself
-(the one-time code goes to your own email), and build everything else in the lab.
+ES is already paired with SOAR. You update **Python for Scientific Computing (PSC) to 4.3+** and **AI Toolkit to 6.3+**
+yourself (step 1), because a stack often starts with older versions that lack the agent features. You also pair Cloud
+Connect yourself (the one-time code goes to your own email), and build everything else in the lab.
 
-## 1. Load the lab data
+## 1. Update PSC and AI Toolkit
+
+The agent needs AI Toolkit 6.3 or later, which needs Python for Scientific Computing (PSC) 4.3 or later. Do this even
+if both are already installed: the stack may have older versions.
+
+1. In ES, go to **Apps > Find more apps** (it asks for your splunk.com sign-in). Install or update **Python for
+   Scientific Computing (for Linux 64-bit)** first.
+2. Then install or update **AI Toolkit**. Restart when asked.
+3. Go to **Apps > Manage Apps** and check: **AI Toolkit** is 6.3 or later and **Python for Scientific Computing** is 4.3
+   or later.
+
+The **Check your stack** table (step 3) confirms both. If AI Toolkit is missing agent features later, this step is
+the cause.
+
+## 2. Load the lab data
 
 Do this first. The lab data app simulates the CASB events and contains the ES detection. It also gives the stack the
 token-signing certificate Cloud Connect needs, if the stack has none, and a page that checks the rest of your stack.
@@ -53,7 +67,7 @@ token-signing certificate Cloud Connect needs, if the stack has none, and a page
     batch you send has its own run ID, so it always gets its own findings. 12 of the 14 kinds of event produce a
     finding; the two everyday ones (approved tenant, Internal data) deliberately do not.
 
-## 2. Check your stack
+## 3. Check your stack
 
 In ES, open **Apps > Agentic SOC Lab - Generative AI activity**. The **Check your stack** table at the top checks
 everything the lab needs, every minute. For each row it shows a status (**OK**, **FIX**, **NEXT** or **CHECK**, explained
@@ -79,7 +93,7 @@ browser (local storage); **Clear** removes them.
 | `<SOAR_URL>` | Your SOAR web address | Splunk Show stack details | Parts II, III |
 | `<API_BASE_URL>` | The vector store's API address, ending in `/lab` (options 1 and 2) or `:5003` (option 3) | Option 1: your facilitator. Option 2: your stack's output. Option 3: your container host | Part III-B |
 | `<API_KEY>` | Your key for that API | Option 1: your facilitator. Option 2: your stack's `GetApiKeyCommand`. Option 3: the key you choose | Part III-B |
-| `<CONTAINER_HOST>` | Option 3 only: the address of the host running the container, as SOAR sees it | Your container host | Part III-B option 3 |
+| `<CONTAINER_HOST>` | Option 3 only: the address of the host running the container, as SOAR sees it (a hosted SOAR cannot reach a laptop or a private address) | Your container host | Part III-B option 3 |
 | `<TEST_RUN>` | The ID of your latest test batch, like `run-k7m2qp` | [Send a test batch](#send-a-test-batch) | All tests |
 
 ## Send a test batch
