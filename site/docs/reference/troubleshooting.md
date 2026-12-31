@@ -22,6 +22,6 @@
 | Note says `None` for the verdict | The data path is wrong: Splunk app results are `run_agent:action_result.data.*.verdict` |
 | `retrieve` returns 403 | Wrong key, a brand-new key (wait a minute or two), or the auth token name is not exactly `x-api-key` |
 | `retrieve` returns 400 *body is not JSON* | The `search_body` template's outer braces are not doubled (`{{` and `}}`), or a quote was lost |
-| `retrieve` times out (option 3) | SOAR cannot reach `<CONTAINER_HOST>:5003`: check the host's firewall or security group, and use the address SOAR sees |
+| `retrieve` times out (option 3) | SOAR cannot reach `<CONTAINER_HOST>:5003`. A hosted SOAR cannot reach a laptop or a private address; use a host with an address SOAR can reach. Check the host's firewall or security group, and use the address SOAR sees |
 | Decision never takes the true branch | The agent never answers `CLOSE_FALSE_POSITIVE` without documents: check `retrieve` returned `document_ids` and that `{2}` in `agent_query` is the `prompt_text` data path |
 | *Failed to fetch threat intelligence summary* when opening a finding | Unrelated to the lab: the user lacks an ES or Mission Control role (`ess_admin` or `mc_admin`) |

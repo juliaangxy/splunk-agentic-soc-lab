@@ -6,8 +6,8 @@
    Each key's value and the API base URL are in Secrets Manager under `splunk-ai/cloud/soclab-api/<name>`
    (ap-southeast-1). Hand each participant their own. Revoke a key by disabling it in API Gateway.
 2. Build the data app: `bash data-app/build.sh`, and publish the `.tgz` where participants can download it.
-3. Each stack needs AI Toolkit 6.3+ and PSC 4.3+ (from Splunkbase, or preinstalled in the Splunk Show template), and
-   Cloud Connect pairing needs each participant's splunk.com email for the one-time code. The data app (1.5.0+) also
+3. Each stack needs AI Toolkit 6.3+ and PSC 4.3+. Participants update both themselves (guide, Before you start, step 1;
+   pre-updating saves time), and Cloud Connect pairing needs each participant's splunk.com email for the one-time code. The data app (1.5.0+) also
    gives each stack the token-signing certificate Cloud Connect 2.x needs (*Token signing certificate not usable*
    otherwise), so participants install it before or after pairing and nothing else is needed.
    Before the session, each stack also needs ES paired with SOAR and the SOAR asset's account allowed 10+ concurrent
