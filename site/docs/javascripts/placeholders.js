@@ -11,6 +11,8 @@
     ["CONTAINER_HOST", "option 3 only: 192.168.1.50"],
     ["TEST_RUN", "your latest test batch, e.g. run-k7m2qp"]
   ];
+  // Placeholders with a default: shown filled in with it until the reader types their own (Part III-B, option 2).
+  var DEFAULTS = { AWS_REGION: "us-east-1", STACK_NAME: "soclab-kb" };
   var PH = /<([A-Z][A-Z0-9_]*)>/g;
 
   function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
@@ -54,7 +56,7 @@
       // keep the placeholder's name.
       var td = s.closest("td");
       if (!s.closest("pre") && !(td && td.cellIndex > 0)) return;
-      var name = s.dataset.ph, val = v[name];
+      var name = s.dataset.ph, val = v[name] || DEFAULTS[name];
       if (val) { s.textContent = val; s.classList.add("ph-filled"); s.title = "Your " + name + " (change it in Before you start)"; }
       else { s.textContent = "<" + name + ">"; s.classList.remove("ph-filled"); s.title = "Replace with your " + name; }
     });
@@ -77,6 +79,7 @@
     var status = box.querySelector(".lv-status");
     box.querySelector(".lv-save").addEventListener("click", function () {
       var nv = {};
+      Object.keys(DEFAULTS).forEach(function (k) { if (v[k]) nv[k] = v[k]; });  // kept: set in Part III-B
       box.querySelectorAll("input").forEach(function (i) {
         var val = i.value.trim().replace(/\/+$/, "");
         if (val) nv[i.dataset.name] = val;
@@ -91,9 +94,30 @@
     });
   }
 
+  // Part III-B option 2: region and stack name, applied to the commands as you type.
+  function opt2form() {
+    var box = document.getElementById("opt2-values");
+    if (!box || box.dataset.done) return;
+    box.dataset.done = "1";
+    box.innerHTML = "<h4>Your AWS values</h4><div class='lv-grid'>" +
+      "<label for='ov-AWS_REGION'>&lt;AWS_REGION&gt;</label><input id='ov-AWS_REGION' data-name='AWS_REGION' autocomplete='off' spellcheck='false'>" +
+      "<label for='ov-STACK_NAME'>&lt;STACK_NAME&gt;</label><input id='ov-STACK_NAME' data-name='STACK_NAME' autocomplete='off' spellcheck='false'>" +
+      "</div><div class='lv-actions'><span class='lv-status'>The commands below update as you type. Tested in us-east-1.</span></div>";
+    var v = load();
+    box.querySelectorAll("input").forEach(function (i) {
+      var n = i.dataset.name;
+      i.value = v[n] || ""; i.placeholder = DEFAULTS[n];
+      i.addEventListener("input", function () {
+        var cur = load(), val = i.value.trim();
+        if (val) cur[n] = val; else delete cur[n];
+        save(cur); fill();
+      });
+    });
+  }
+
   function run() {
     document.querySelectorAll(".md-typeset code").forEach(wrap);
-    form(); fill();
+    form(); opt2form(); fill();
   }
   if (window.document$ && window.document$.subscribe) window.document$.subscribe(run);
   else document.addEventListener("DOMContentLoaded", run);
